@@ -292,6 +292,9 @@ test('the last World capture gives seat three a victory and sends all three back
   await Promise.all(players.map(p => p.next('s', s => s.tick > 0)));
   host.send('save');
   const saved = await host.next('saved');
+  // The save list is broadcast separately. Let that update finish in play
+  // so it cannot queue a second ended lobby for the restored match.
+  await host.next('lobby', l => l.state === 'play' && l.saves.some(s => s.id === saved.id));
   host.send('end');
   await Promise.all(players.map(p => p.next('lobby', l => l.result?.ended)));
   for (const p of players) p.discard();

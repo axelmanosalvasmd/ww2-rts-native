@@ -1,0 +1,1 @@
+- Fix a race in the three-player World Conquest victory test. Wait for the host to see the saved campaign before ending the setup match. This keeps a delayed lobby update from being mistaken for the final result.
