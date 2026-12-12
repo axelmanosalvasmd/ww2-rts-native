@@ -2087,7 +2087,7 @@ FString ATCPlayerController::UiScaleLabel() const
 FString ATCPlayerController::VolumeLabel() const
 {
 	const UTCAudio* A = GetWorld() ? GetWorld()->GetSubsystem<UTCAudio>() : nullptr;
-	return A ? FString::Printf(TEXT("Volume: %d%%"), FMath::RoundToInt(A->Volume() * 100.0)) : FString(TEXT("Volume: no sound"));
+	return A ? FString::Printf(TEXT("Volume: %d%%"), FMath::RoundToInt32(A->Volume() * 100.0)) : FString(TEXT("Volume: no sound"));
 }
 
 void ATCPlayerController::Feedback(const TCHAR* Ui, const TCHAR* Voice)

@@ -28,7 +28,7 @@ of cells a crater lip shoved (relief.js reads them unshoved).
 ## Regenerate and check
 
 ```
-R=<this repository>; UE=~/Applications/UnrealEngine-5.8.3
+R=<this repository>; UE=~/Applications/UnrealEngine-5.9.0
 D=<scratch>/three-deps     # three r186 from the pin's package-lock
 WW2_MODEL_DEPS=$D node --import $R/unreal/Tools/relief/register.mjs $R/unreal/Tools/relief/relief-oracle.mjs --out <scratch>/oracle
 gzip -9 -n -c <scratch>/oracle/fixture.json > $R/unreal/Tools/relief/fixtures/relief-oracle.json.gz

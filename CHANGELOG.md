@@ -8,6 +8,8 @@ Unreleased entries that are not yet collected live in `changelog.d/`, one file p
 
 ## Unreleased
 
+- Bring the Blender artwork into the Unreal 5.9 client with the Mac shader fixes. Keep the improved lighting, water and infantry colours. Correct 92 numeric expressions across 14 materials and material functions, including the water shadow and distant uniform shaders. Linux packaging now checks the saved material code for the decimal pairs that break Metal builds.
+
 - Fix close-up infantry selection in clean guest builds and Linux packages. Include the 69 geometry files used across 125 soldier kits and check their hashes and staging during packaging. Select every visible material section in the 40 kit meshes with more than one. Extend the SelectionPose test to catch missing sections. Update the MaterialLook test to check the original linear tints and the brighter uniforms for all four factions.
 
 - Fix two false mesh errors when a headless guest resumed a three-player World Conquest campaign with damaged buildings. Keep remembered buildings in the match state and skip their rendering on clients without graphics.

@@ -13,7 +13,7 @@
 #   TC_MODES_CONFIG   optional explicit lane table (default modes.json beside this script)
 #   TC_MODES_TOKENS   folder for the seat token files (required: tokens never go into the out dir)
 #   TC_MODES_GRAPHICS high (default) or low, explicitly applied before every client; auto-drop disabled for the lane
-#   UE                engine folder (default ~/Applications/UnrealEngine-5.8.3)
+#   UE                engine folder (default ~/Applications/UnrealEngine-5.9.0)
 #   TC_MODES_CAP      seconds, overrides the mode's cap; TC_MODES_GUEST_RENDER=1 renders the guest too (captures in es;
 #                     a mode's "guestRender": true in modes.json does the same)
 # Writes into <out dir>: host.log, guest.log (the engine logs), host/ and guest/ captures, cmdlines.txt, exit.txt,
@@ -22,7 +22,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TABLE="${TC_MODES_CONFIG:-$HERE/modes.json}"
 ID="$1"; OUT="$2"; ROOM="${3:-m$(date +%H%M%S)$((RANDOM % 100))}"
-UE="${UE:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE="${UE:-$HOME/Applications/UnrealEngine-5.9.0}"
 P="${TC_MODES_PROJECT:-$(cd "$HERE/../.." && pwd)/ThreeCrossroads.uproject}"
 T="${TC_MODES_TOKENS:?set TC_MODES_TOKENS to a folder outside the evidence}"
 GRAPHICS="${TC_MODES_GRAPHICS:-high}"

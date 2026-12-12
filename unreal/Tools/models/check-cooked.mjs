@@ -1,8 +1,8 @@
 // Models load by object path at runtime, so a successful cook can still leave
 // holes in a faction. Compare the catalogues used for this build with its UFS list.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 
 const [dir, manifest] = process.argv.slice(2);
 const read = name => JSON.parse(readFileSync(join(dir, name), 'utf8'));
@@ -15,6 +15,17 @@ const animated = Object.values(meshes);
 if (!originals.size || !animated.length) throw new Error('Empty model or animation catalogue');
 for (const source of Object.keys(meshes)) {
   if (!originals.has(source)) throw new Error('Animation has no catalogue mesh: ' + source);
+}
+
+// Linux can cook shaders that Metal rejects. In the source assets, Custom
+// expressions store HLSL as ANSI or UTF-16. Two bare decimal branches make
+// DXC emit doubles, including when a generator copies a node to a new material.
+const content = join(dir, '..');
+for (const file of readdirSync(content, { recursive: true })) {
+  if (!/^MF?_.*\.uasset$/.test(basename(file))) continue;
+  const text = readFileSync(join(content, file), 'latin1').replaceAll('\0', '');
+  const pair = text.match(/\?\s*-?\d+\.\d+\s*:\s*-?\d+\.\d+\b/);
+  if (pair) throw new Error('Use float suffixes for Metal in ' + file + ' at ' + pair[0]);
 }
 
 const required = new Set();

@@ -68,7 +68,7 @@ float mm = 0.0;
 		c += dot(c, c.yx + 33.33);
 		h[k] = frac((c.x + c.y) * c.x);
 	}
-	mm += lerp(lerp(h[0], h[1], f.x), lerp(h[2], h[3], f.x), f.y) * (o == 0 ? 0.65 : 0.35);
+	mm += lerp(lerp(h[0], h[1], f.x), lerp(h[2], h[3], f.x), f.y) * (o == 0 ? 0.65f : 0.35f);
 }
 a = saturate(a + (mm - 0.5) * 1.4 * a * (1.0 - a));
 return 1.0 - a;

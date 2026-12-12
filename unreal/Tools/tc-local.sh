@@ -14,7 +14,7 @@
 #   unreal/Tools/tc-local.sh stop     stop the server this script started (only that one)
 #
 # Environment (all optional):
-#   UE          engine folder (default ~/Applications/UnrealEngine-5.8.3); the editor target must be built (README)
+#   UE          engine folder (default ~/Applications/UnrealEngine-5.9.0); the editor target must be built (README)
 #   TC_RUN_DIR  server copy, pid, port and logs (default unreal/Saved/LocalServer, ignored by git)
 #   TC_PORT     port to use instead of a free one; TC_ROOM (default native1); TC_NAME (default Commander); TC_AI (default 1)
 #   TC_SEAT     seat label for play (default host). Each label keeps its own seat token in unreal/Saved/TCTokens/, so
@@ -25,7 +25,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$HERE/.." && pwd)"
 REPO="$(cd "$PROJECT_DIR/.." && pwd)"
 REF="$REPO/reference/ww2-rts"
-UE="${UE:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE="${UE:-$HOME/Applications/UnrealEngine-5.9.0}"
 RUN="${TC_RUN_DIR:-$PROJECT_DIR/Saved/LocalServer}"
 ROOM="${TC_ROOM:-native1}"
 NAME="${TC_NAME:-Commander}"

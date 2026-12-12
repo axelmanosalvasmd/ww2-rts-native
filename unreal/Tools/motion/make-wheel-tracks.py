@@ -57,7 +57,7 @@ WHEEL_TRACK = '''// client/wheel-motion.js wheelMaterial and client/track-motion
 // the position (cm); Mode 1: the turned normal (unit, Unreal local axes).
 // Pivot = wheelPivot.xy, Wheel = (wheelSide, wheelPivot.w), Track0 = (trackData.x, row or -1), Track1 = trackData.zw,
 // Travel = the instance's wheelTravel (metres rolled, radians turned).
-float3 t = float3(P.x, P.z, P.y) * (Mode > 0.5 ? 1.0 : 0.01);
+float3 t = float3(P.x, P.z, P.y) * (Mode > 0.5 ? 1.0f : 0.01f);
 // rotateWheel: a = -(travel + turn * side) / radius about the wheel's local z axle; radius 0 is static
 float a = Wheel.y > 0.0 ? -(Travel.x + Travel.y * Wheel.x) / Wheel.y : 0.0;
 float c = cos(a), s = sin(a);

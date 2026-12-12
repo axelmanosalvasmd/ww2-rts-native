@@ -1,0 +1,1 @@
+- Bring the Blender artwork into the Unreal 5.9 client with the Mac shader fixes. Keep the improved lighting, water and infantry colours. Correct 92 numeric expressions across 14 materials and material functions, including the water shadow and distant uniform shaders. Linux packaging now checks the saved material code for the decimal pairs that break Metal builds.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages the Three Crossroads client for Linux x86_64 (Development) with the installed Unreal 5.8.3 and RunUAT
+# Packages the Three Crossroads client for Linux x86_64 (Development) with the installed Unreal 5.9 and RunUAT
 # BuildCookRun, with the Rust core (ww2-ffi) linked, and checks the result.
 #
 #   unreal/Tools/tc-package-linux.sh check    prerequisites only: engine, toolchain, disk, ww2-ffi, generated tables
@@ -10,7 +10,7 @@
 #                                             package (default $TC_PACKAGE_OUT; build does this itself), then verify
 #
 # Environment (all optional):
-#   UE                       engine folder (default ~/Applications/UnrealEngine-5.8.3)
+#   UE                       engine folder (default ~/Applications/UnrealEngine-5.9.0)
 #   TC_PACKAGE_OUT           where the finished package goes (default unreal/Saved/Packages/ww2-rts-native-linux)
 #   TC_PACKAGE_WORK          work folder: the project copy, its build output, the cook and the logs
 #                            (default unreal/Saved/PackageWork). Kept between runs, so a second build is incremental.
@@ -32,7 +32,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$HERE/.." && pwd)"
 REPO="$(cd "$PROJECT_DIR/.." && pwd)"
 REF="$REPO/reference/ww2-rts"
-UE="${UE:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE="${UE:-$HOME/Applications/UnrealEngine-5.9.0}"
 OUT="${TC_PACKAGE_OUT:-$PROJECT_DIR/Saved/Packages/ww2-rts-native-linux}"
 WORK="${TC_PACKAGE_WORK:-$PROJECT_DIR/Saved/PackageWork}"
 MIN_FREE_GB="${TC_PACKAGE_MIN_FREE_GB:-30}"
@@ -77,7 +77,7 @@ preflight() {
 	[[ -d "$UE/Engine" ]] || die "no Unreal Engine at $UE (set UE to the engine folder)"
 	[[ -x "$RUNUAT" ]] || die "no RunUAT.sh at $RUNUAT"
 	local ver; ver="$(grep -o '"MajorVersion": *[0-9]*\|"MinorVersion": *[0-9]*\|"PatchVersion": *[0-9]*' "$UE/Engine/Build/Build.version" | grep -o '[0-9]*$' | paste -sd.)"
-	[[ "$ver" == 5.8.* ]] || die "the engine at $UE is $ver, the project needs 5.8"
+	[[ "$ver" == 5.9.* ]] || die "the engine at $UE is $ver, the project needs 5.9"
 	say "engine $ver at $UE$([[ -f "$UE/Engine/Build/InstalledBuild.txt" ]] && echo ' (installed build)')"
 	if [[ -f "$UE/Engine/Build/InstalledBuild.txt" ]]; then
 		[[ -d "$UE/Engine/Intermediate/Build/Linux/x64/UnrealGame/Development" ]] \
@@ -334,7 +334,7 @@ build() {
 	rm -rf "$archive" "$WORK/staged"
 	local digest; digest="$(source_digest)"
 	uat "$logs" "$archive"
-	# UE 5.8 archives the staged game at the archive folder's top; older engines put it in a Linux/ folder below
+	# UE 5.8 and later archive the staged game at the archive folder's top; older engines put it in a Linux/ folder below
 	local staged="$archive"; [[ -d "$archive/Linux/$PROJECT_NAME" ]] && staged="$archive/Linux"
 	[[ -x "$staged/$PROJECT_NAME/Binaries/Linux/$PROJECT_NAME" ]] || die "BuildCookRun left no executable in $staged/$PROJECT_NAME/Binaries/Linux"
 	grep -q "WW2Core: building without the Rust core" "$logs/uat.log" && die "WW2Core was built without the Rust core (see $logs/uat.log)"

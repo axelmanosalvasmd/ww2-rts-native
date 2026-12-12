@@ -1,6 +1,6 @@
 # Three Crossroads Native
 
-The native rebuild of Three Crossroads, the WW2 RTS in [ww2-rts](https://github.com/axelmanosalvasmd/ww2-rts): an Unreal Engine 5.8 game client and a Rust server, sharing one Rust rules core.
+The native rebuild of Three Crossroads, the WW2 RTS in [ww2-rts](https://github.com/axelmanosalvasmd/ww2-rts): an Unreal Engine 5.9 game client and a Rust server, sharing one Rust rules core.
 
 ## Play with three people
 
@@ -8,12 +8,12 @@ One player hosts from the **Linux multiplayer package**. The two guests can buil
 
 ### Join from Windows or macOS
 
-Install Git, [Git LFS](https://git-lfs.com/) and **Unreal Engine 5.8.3** from Epic. Install the compiler for your platform before launching.
+Install Git, [Git LFS](https://git-lfs.com/) and **Unreal Engine 5.9** from Epic. Install the compiler for your platform before launching.
 
 | System | Build tools | Double-click in the repository |
 | --- | --- | --- |
 | Windows x64 | Visual Studio 2022 with Game development with C++, MSVC and the Windows SDK | [Join-Windows.cmd](Join-Windows.cmd) |
-| macOS | Xcode compatible with UE 5.8, including the Metal toolchain. Open Xcode once to finish setup. | [Join-Mac.command](Join-Mac.command) |
+| macOS | Xcode compatible with UE 5.9, including the Metal toolchain. Open Xcode once to finish setup. | [Join-Mac.command](Join-Mac.command) |
 
 Use a short, writable path such as `C:\Games` on Windows. Clone with Git so you get the actual models, sounds and fonts. GitHub's source ZIP can contain only pointers to those files.
 
@@ -29,7 +29,7 @@ In an existing clean clone, switch to `main` and run `git pull --ff-only`. Run t
 2. Each guest enters a different name, copies the invite and selects **Paste**, then **Join game**. Allow local network access if prompted.
 3. Pick different teams for a free-for-all or put two friends on one team for 2 vs 1. When all three names appear, the host selects **Start match**.
 
-The launchers use `C:\Program Files\Epic Games\UE_5.8` and `/Users/Shared/Epic Games/UE_5.8`. For a custom location, set `UE_ROOT` to the directory containing `Engine` and run the launcher from that terminal. Use `.\Join-Windows.cmd --build-only` or `./Join-Mac.command --build-only` to compile without launching. If the host cannot be reached, check that everyone is on the same private network and the host's firewall permits the room's TCP port from that network. Keep the host open and use its current invite.
+The launchers use `C:\Program Files\Epic Games\UE_5.9` and `/Users/Shared/Epic Games/UE_5.9`. For a custom location, set `UE_ROOT` to the directory containing `Engine` and run the launcher from that terminal. Use `.\Join-Windows.cmd --build-only` or `./Join-Mac.command --build-only` to compile without launching. If the host cannot be reached, check that everyone is on the same private network and the host's firewall permits the room's TCP port from that network. Keep the host open and use its current invite.
 
 **Test status.** Two source-built Linux guests joined a packaged Linux host, played World Conquest and returned to the lobby. Native Windows and Mac builds and a match across all three operating systems still need verification.
 
@@ -65,7 +65,7 @@ Hosting requires `setpriv` from util-linux and `ip` from iproute2 to list networ
 
 Shortcuts are `./play.sh host [world] [2|3] [PRIVATE_IP]` and `./play.sh join INVITE`. The default is three-player Conquest. The host needs no separate server installation. Three Islands is unavailable in three-player Conquest while a rendering issue is open.
 
-To build a Linux package, use UE 5.8.3 and a full clone with the pinned submodule and Git LFS files. Run `unreal/Tools/ww2-ffi.sh build` to install the Linux Rust bridge. Build the server with `cargo +1.99.0 build --locked --release -p ww2-server` in the native Rust workspace (server revision `be3cbc57`). To reuse an existing server build, set `TC_PACKAGE_SERVER` to the absolute path to that executable. For the packaged host, provide npm and set `TC_WORLD_NODE` to the official Linux x64 Node 22 distribution’s `bin/node` with its license intact. Set `TC_PACKAGE_WORK` and `TC_PACKAGE_OUT` to dedicated build and output directories, then run `unreal/Tools/tc-package-linux.sh build`.
+To build a Linux package, use UE 5.9 and a full clone with the pinned submodule and Git LFS files. Run `unreal/Tools/ww2-ffi.sh build` to install the Linux Rust bridge. Build the server with `cargo +1.99.0 build --locked --release -p ww2-server` in the native Rust workspace (server revision `be3cbc57`). To reuse an existing server build, set `TC_PACKAGE_SERVER` to the absolute path to that executable. For the packaged host, provide npm and set `TC_WORLD_NODE` to the official Linux x64 Node 22 distribution’s `bin/node` with its license intact. Set `TC_PACKAGE_WORK` and `TC_PACKAGE_OUT` to dedicated build and output directories, then run `unreal/Tools/tc-package-linux.sh build`.
 
 ## Original milestones
 
@@ -85,7 +85,7 @@ In ww2-rts, one battle's tick runs on one server thread. A heavy battle of about
 | --- | --- | --- | --- |
 | Rules core | both | Rust | The game rules: same seed, same match. No engine code. |
 | `ww2-server` | the host | Rust | Runs battles, one thread per room, a battle's tick split across cores. |
-| Game client | each player's PC | Unreal 5.8, C++ | Draws the world, HUD, effects and sound. Never decides outcomes. |
+| Game client | each player's PC | Unreal 5.9, C++ | Draws the world, HUD, effects and sound. Never decides outcomes. |
 
 The Linux package links the rules core through a C interface. Source guests use the C++ fallback for local previews and reading match updates. The host determines outcomes. Three-player Conquest and World Conquest currently run on the pinned JavaScript simulation bundled with the Linux host. Solo skirmishes and two-player Conquest run on Rust.
 
@@ -98,7 +98,7 @@ rust/                Cargo workspace, pinned to Rust 1.99.0
   crates/simtest/    loads harness states into the core and checks it against the JavaScript
   crates/server/     HTTP/WebSocket lobby, sessions and bounded trusted native matches
 harness/             Node scripts that record fixtures from the reference game (run them with x64 Node)
-unreal/              Unreal 5.8 project (created by #3), binary assets in Git LFS
+unreal/              Unreal 5.9 project (created by #3), binary assets in Git LFS
 DESIGN.md            decisions and measurements
 PARITY.md            what the JavaScript prototype does, and how the native game is measured against it
 docs/parity/         the inventory by area (modes, maps, combat, server, ...)
@@ -115,7 +115,7 @@ git submodule update --init
 git lfs install --local
 ```
 
-You need Rust (stable) for `rust/`, Node.js to run the reference game and its tests, Git LFS, and Unreal Engine 5.8 only for `unreal/`.
+You need Rust (stable) for `rust/`, Node.js to run the reference game and its tests, Git LFS, and Unreal Engine 5.9 only for `unreal/`.
 
 ## Relation to ww2-rts
 

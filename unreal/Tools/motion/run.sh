@@ -13,14 +13,14 @@
 # Environment (defaults in brackets):
 #   SCRATCH   working directory [~/.hermes/cache/scratch/motion]
 #   EVIDENCE  reports and captures [~/Work/ww2-native-verification/slice-11/motion]
-#   UE_ROOT   Unreal Engine 5.8 [~/Applications/UnrealEngine-5.8.3]
+#   UE_ROOT   Unreal Engine 5.9 [~/Applications/UnrealEngine-5.9.0]
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 REF="$REPO/reference/ww2-rts"
 SCRATCH="${SCRATCH:-$HOME/.hermes/cache/scratch/motion}"
 EVIDENCE="${EVIDENCE:-$HOME/Work/ww2-native-verification/slice-11/motion}"
-UE_ROOT="${UE_ROOT:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE_ROOT="${UE_ROOT:-$HOME/Applications/UnrealEngine-5.9.0}"
 INF="$REPO/unreal/Tools/models/infantry"
 CONTENT="$REPO/unreal/Content/Models/Motion"
 mkdir -p "$SCRATCH" "$EVIDENCE" "$CONTENT"
@@ -69,7 +69,7 @@ H="$SCRATCH/MotionHost"; mkdir -p "$H/Content"
 cat > "$H/MotionHost.uproject" <<'JSON'
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "Scratch content-only host for unreal/Tools/motion/make-materials.py (Content/Models links to the real project)",
 	"Plugins": [ { "Name": "PythonScriptPlugin", "Enabled": true } ]
@@ -98,7 +98,7 @@ ln -sfn "$REPO/unreal/Content/Models" "$U/Content/Models"
 cat > "$U/MotionCheck.uproject" <<'JSON'
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Description": "Scratch compile, tests and render of TCUnitMotion and TCInfantryRig (ww2-rts-native slice 11 motion). Not a project.",
 	"Modules": [ { "Name": "ThreeCrossroads", "Type": "Runtime", "LoadingPhase": "Default" } ]
 }

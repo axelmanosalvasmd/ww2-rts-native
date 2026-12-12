@@ -42,7 +42,7 @@ the fog overlay sits over the lit result, so `FogDim` multiplies the final base 
 ## Regenerate and check
 
 ```
-R=<this repository>; UE=~/Applications/UnrealEngine-5.8.3
+R=<this repository>; UE=~/Applications/UnrealEngine-5.9.0
 D=<scratch>/three-deps   # three from the pin's package-lock (models README)
 S=<scratch>
 cd $R

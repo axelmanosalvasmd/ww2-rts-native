@@ -140,8 +140,10 @@ def cube_hlsl(meta):
     return '''struct TCLookCube {
 	float Face(float3 d) {
 		float3 a = abs(d);
-		if (a.x > a.z) return a.x > a.y ? (d.x > 0.0 ? 0.0 : 3.0) : (d.y > 0.0 ? 1.0 : 4.0);
-		return a.z > a.y ? (d.z > 0.0 ? 2.0 : 5.0) : (d.y > 0.0 ? 1.0 : 4.0);
+		// the f suffixes keep the ternaries 32-bit: with bare literals on both sides DXC picks double, and the Metal
+		// shader converter rejects any FP64 (Unhandled FP64 usage)
+		if (a.x > a.z) return a.x > a.y ? (d.x > 0.0 ? 0.0f : 3.0f) : (d.y > 0.0 ? 1.0f : 4.0f);
+		return a.z > a.y ? (d.z > 0.0 ? 2.0f : 5.0f) : (d.y > 0.0 ? 1.0f : 4.0f);
 	}
 	float2 FaceUV(float3 d, float face) {
 		float2 uv;

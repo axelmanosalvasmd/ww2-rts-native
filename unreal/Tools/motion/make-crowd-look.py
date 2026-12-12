@@ -138,7 +138,7 @@ def model_look(material, kit, rigid, far=False):
         # FarFigures v2 carries the reference's linear base/tint in UV0/5/6 and its matId in UV1.y.
         # UV1.y is an unused second joint with zero weight; no extra UV channel or skinning input is needed.
         code = """float3 base = float3(A.x, A.y, B.x);
-float3 c = base * (floor(Tag.y) == Wool ? 1.65 : 1.0) + float3(B.y, C.x, C.y) * Owner;
+float3 c = base * (floor(Tag.y) == Wool ? 1.65f : 1.0f) + float3(B.y, C.x, C.y) * Owner;
 float k = max(1.0, max(c.r, max(c.g, c.b)));
 Mat = float2(Tag.y, 0.0);
 Scale = float2(k, 0.0);

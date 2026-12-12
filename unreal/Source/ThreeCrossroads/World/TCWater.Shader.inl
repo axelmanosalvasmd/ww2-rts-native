@@ -9,7 +9,7 @@
 inline constexpr const char* TCWaterDirectShader = R"TCWATER(
 struct TCWaterLight {
     float Compare(Texture2D Atlas, int2 P, int2 First, int2 Last, float Depth) {
-        return Depth < Atlas.Load(int3(clamp(P, First, Last),0)).r ? 1.0 : 0.0;
+        return Depth < Atlas.Load(int3(clamp(P, First, Last),0)).r ? 1.0f : 0.0f;
     }
     float Bilinear(Texture2D Atlas, float2 UV, float2 Size, int2 First, int2 Last, float Depth) {
         float2 P = UV * Size - .5, F = frac(P);
