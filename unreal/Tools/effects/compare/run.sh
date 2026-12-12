@@ -10,7 +10,7 @@ set -euo pipefail
 OUT=$1 DEPS=$2
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../../../.." && pwd)
 PROJECT=${3:-$REPO/unreal/ThreeCrossroads.uproject}
-UE=${UE:-$HOME/Applications/UnrealEngine-5.8.3}
+UE=${UE:-$HOME/Applications/UnrealEngine-5.9.0}
 mkdir -p "$OUT/pairs"
 node "$HERE/shoot-fx-reference.mjs" --three "$DEPS" --out "$OUT" --profile "$OUT/.chromium-profile"
 "$UE/Engine/Binaries/Linux/UnrealEditor-Cmd" "$PROJECT" -run=TCEffectsShot -Scenes="$HERE/scenes.json" -Out="$OUT" \

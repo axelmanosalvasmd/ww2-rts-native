@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "Three Crossroads native client",
 	"Modules": [

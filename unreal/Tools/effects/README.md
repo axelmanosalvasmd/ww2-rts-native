@@ -38,7 +38,7 @@ unreal/Tools/effects/run.sh [host-dir] [log-dir]
    three materials.
 3. `import-effects.py --verify` loads every asset and checks its type, colour space, size, blend mode and shading model.
 
-Needs node, ImageMagick 7 (`magick`) and the engine (`UE=`, default `~/Applications/UnrealEngine-5.8.3`).
+Needs node, ImageMagick 7 (`magick`) and the engine (`UE=`, default `~/Applications/UnrealEngine-5.9.0`).
 
 ## Side by side
 

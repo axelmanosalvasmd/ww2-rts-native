@@ -9,7 +9,7 @@
 # summary.txt, <stream>.summary.txt, <stream>.state-8400.txt, compare-slot0.txt, compare-slot1.txt, test.log.
 #
 # Environment: TC_PROJECT (the .uproject; default this checkout's unreal/ThreeCrossroads.uproject), UE_ROOT (the
-# engine; default ~/Applications/UnrealEngine-5.8.3), TC_BUNDLE_SHA256 (optional: the archive's expected
+# engine; default ~/Applications/UnrealEngine-5.9.0), TC_BUNDLE_SHA256 (optional: the archive's expected
 # SHA-256). The editor target must be built with the WW2Core Rust library (TC_REQUIRE_WW2_FFI=1) for the Rust view half.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -17,7 +17,7 @@ BUNDLE=${1:?usage: run.sh <bundle.tar.gz> <work dir> [out dir]}
 WORK=${2:?usage: run.sh <bundle.tar.gz> <work dir> [out dir]}
 OUT=${3:-$WORK/out}
 PROJECT=${TC_PROJECT:-$(cd "$HERE/../.." && pwd)/ThreeCrossroads.uproject}
-UE=${UE_ROOT:-$HOME/Applications/UnrealEngine-5.8.3}
+UE=${UE_ROOT:-$HOME/Applications/UnrealEngine-5.9.0}
 mkdir -p "$WORK" "$OUT"
 SUM=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 echo "archive sha256 $SUM"

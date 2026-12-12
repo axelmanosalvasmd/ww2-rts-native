@@ -7,7 +7,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 DIR=${1:?usage}; STEM=${2:?usage}; OUT=${3:?usage}; LANGUAGE=${4:?usage}
 PROJECT=${TC_PROJECT:-$(cd "$HERE/../.." && pwd)/ThreeCrossroads.uproject}
-UE=${UE_ROOT:-$HOME/Applications/UnrealEngine-5.8.3}
+UE=${UE_ROOT:-$HOME/Applications/UnrealEngine-5.9.0}
 WORK=${TC_CAPTURE_WORK:?set TC_CAPTURE_WORK to a scratch directory}
 PREFIX=${TC_SHOT_PREFIX:-$OUT/bridge-$STEM-$LANGUAGE}
 EXTRA=()

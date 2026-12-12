@@ -11,7 +11,7 @@
 # manifest are replaced at the end.
 #
 # Environment (all optional):
-#   UE            engine folder (default ~/Applications/UnrealEngine-5.8.3)
+#   UE            engine folder (default ~/Applications/UnrealEngine-5.9.0)
 #   TC_SCRATCH    work folder (default ~/.hermes/cache/scratch/tc-audio-import)
 #   TC_AUDIO_PIN  the reference commit to require (default e4e579a838aabae3b1d9dadbc17a0a87147bc52d, the repo's pin)
 set -euo pipefail
@@ -20,7 +20,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$HERE/.." && pwd)"
 REPO="$(cd "$PROJECT_DIR/.." && pwd)"
 REF="$REPO/reference/ww2-rts"
-UE="${UE:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE="${UE:-$HOME/Applications/UnrealEngine-5.9.0}"
 WORK="${TC_SCRATCH:-$HOME/.hermes/cache/scratch/tc-audio-import}"
 PIN="${TC_AUDIO_PIN:-e4e579a838aabae3b1d9dadbc17a0a87147bc52d}"
 DEST="$PROJECT_DIR/Content/Audio"
@@ -60,7 +60,7 @@ mkdir -p "$WORK/project/Content" "$WORK/project/Config"
 cat > "$WORK/project/AudioImport.uproject" <<'JSON'
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Description": "Throwaway project for unreal/Tools/import-reference-audio.sh",
 	"Plugins": [
 		{ "Name": "PythonScriptPlugin", "Enabled": true },

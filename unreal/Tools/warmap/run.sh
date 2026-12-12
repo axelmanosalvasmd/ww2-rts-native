@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="$1"; PROJECT="${2:-$HERE/../../ThreeCrossroads.uproject}"
-UE="${UE:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE="${UE:-$HOME/Applications/UnrealEngine-5.9.0}"
 CMD="$UE/Engine/Binaries/Linux/UnrealEditor-Cmd"
 mkdir -p "$WORK"
 node "$HERE/make-warmap.mjs" assets --work "$WORK" --chromium "${CHROMIUM:-/usr/bin/chromium}"

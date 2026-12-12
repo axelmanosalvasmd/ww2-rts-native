@@ -9,7 +9,7 @@
 set -euo pipefail
 OUT=$1 DEPS=$2 ASSETS=${3:-medium:0:0,at:0:0,rifle:0:0,barracks:0:0}
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../../../.." && pwd)
-UE=${UE:-$HOME/Applications/UnrealEngine-5.8.3}
+UE=${UE:-$HOME/Applications/UnrealEngine-5.9.0}
 mkdir -p "$OUT/pairs"
 node "$HERE/shoot-reference.mjs" --three "$DEPS" --out "$OUT" --profile "$OUT/.chromium-profile" --assets "$ASSETS"
 "$UE/Engine/Binaries/Linux/UnrealEditor-Cmd" "$REPO/unreal/ThreeCrossroads.uproject" -run=TCModelCompare -Cameras="$OUT/cameras.json" -Out="$OUT" \

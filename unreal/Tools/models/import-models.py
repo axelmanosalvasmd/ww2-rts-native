@@ -1244,7 +1244,7 @@ if (StructureDetail > 0.5) {
 	if (sid > 0.5) {
 		float3 an = abs(MN);
 		float2 duv = an.y > 0.6 ? P.xz : an.x > an.z ? P.zy : P.xy;
-		float perM = sid < 1.5 ? %(pm0)s : sid < 2.5 ? %(pm1)s : sid < 3.5 ? %(pm2)s : sid < 4.5 ? %(pm3)s : sid < 5.5 ? %(pm4)s : %(pm5)s;
+		float perM = sid < 1.5 ? %(pm0)s : sid < 2.5 ? %(pm1)s : sid < 3.5 ? %(pm2)s : sid < 4.5 ? %(pm3)s : sid < 5.5 ? %(pm4)sf : %(pm5)sf;
 		duv *= perM;
 		float3 d = Detail.Sample(DetailSampler, float2(duv.x, 1.0 - duv.y)).rgb;
 		float k = sid < 1.5 || (sid > 4.5 && sid < 5.5) ? d.r : sid < 2.5 ? d.g : d.b;
