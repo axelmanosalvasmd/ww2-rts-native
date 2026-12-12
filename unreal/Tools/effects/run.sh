@@ -4,11 +4,11 @@
 #   unreal/Tools/effects/run.sh [host-dir] [log-dir]
 # host-dir (default $HOME/.hermes/cache/scratch/fxl10n/TCFxImport) is made on first use: a .uproject with the Python
 # plugin and Content/Effects linked to this repo's unreal/Content/Effects. Needs node, ImageMagick (magick) and
-# UE (default ~/Applications/UnrealEngine-5.8.3, override with UE=...).
+# UE (default ~/Applications/UnrealEngine-5.9.0, override with UE=...).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
-UE=${UE:-$HOME/Applications/UnrealEngine-5.8.3}
+UE=${UE:-$HOME/Applications/UnrealEngine-5.9.0}
 host=${1:-$HOME/.hermes/cache/scratch/fxl10n/TCFxImport}
 logs=${2:-$host/logs}
 mkdir -p "$host/Content" "$host/Config" "$logs" "$repo/unreal/Content/Effects"
@@ -16,7 +16,7 @@ if [ ! -f "$host/TCFxImport.uproject" ]; then
   cat > "$host/TCFxImport.uproject" <<'JSON'
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "Scratch content-only host for unreal/Tools/effects/import-effects.py (Content/Effects links to the real project)",
 	"Plugins": [ { "Name": "PythonScriptPlugin", "Enabled": true } ]

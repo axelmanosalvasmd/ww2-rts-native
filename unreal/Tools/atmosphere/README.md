@@ -41,7 +41,7 @@ Unreal too.
 ## Regenerate and check
 
 ```
-R=<this repository>; UE=~/Applications/UnrealEngine-5.8.3
+R=<this repository>; UE=~/Applications/UnrealEngine-5.9.0
 D=<scratch>/three-deps   # three from the pin's package-lock (models README)
 cd $R
 WW2_MODEL_DEPS=$D node --import ./unreal/Tools/models/register.mjs unreal/Tools/atmosphere/oracle.mjs --scratch <scratch dir>

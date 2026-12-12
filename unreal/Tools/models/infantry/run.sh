@@ -9,7 +9,7 @@
 # Environment (defaults in brackets):
 #   SCRATCH   working directory for dependencies, the scratch Unreal project and logs [~/.hermes/cache/scratch/infantry]
 #   EVIDENCE  where reports, captures and hashes go [~/Work/ww2-native-verification/models/infantry]
-#   UE_ROOT   Unreal Engine 5.8 install [~/Applications/UnrealEngine-5.8.3]
+#   UE_ROOT   Unreal Engine 5.9 install [~/Applications/UnrealEngine-5.9.0]
 # The Unreal steps never build or open the shared project: they compile TCInfantryRig plus the check commandlets
 # into a throwaway project under $SCRATCH and copy only the resulting /Game/Models/Infantry packages back.
 set -euo pipefail
@@ -18,7 +18,7 @@ REPO="$(cd "$HERE/../../../.." && pwd)"
 REF="$REPO/reference/ww2-rts"
 SCRATCH="${SCRATCH:-$HOME/.hermes/cache/scratch/infantry}"
 EVIDENCE="${EVIDENCE:-$HOME/Work/ww2-native-verification/models/infantry}"
-UE_ROOT="${UE_ROOT:-$HOME/Applications/UnrealEngine-5.8.3}"
+UE_ROOT="${UE_ROOT:-$HOME/Applications/UnrealEngine-5.9.0}"
 OUT="$REPO/unreal/Content/Models/Infantry/Source"
 mkdir -p "$SCRATCH" "$EVIDENCE"
 
@@ -58,7 +58,7 @@ mkdir -p "$M/Client" "$M/Check" "$U/Config"
 cat > "$U/RigCheck.uproject" <<'JSON'
 {
 	"FileVersion": 3,
-	"EngineAssociation": "UE_5.8",
+	"EngineAssociation": "5.9",
 	"Description": "Scratch compile and commandlet check of TCInfantryRig (ww2-rts-native models/infantry). Not a project.",
 	"Modules": [ { "Name": "ThreeCrossroads", "Type": "Runtime", "LoadingPhase": "Default" } ],
 	"Plugins": [ { "Name": "PythonScriptPlugin", "Enabled": true } ]

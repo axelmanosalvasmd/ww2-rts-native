@@ -61,7 +61,7 @@ Hosting requires `setpriv` from util-linux and `ip` from iproute2 to list networ
 
 Shortcuts are `./play.sh host [world] [2|3] [PRIVATE_IP]` and `./play.sh join INVITE`. The default is three-player Conquest. The host needs no separate server installation. Three Islands is unavailable in three-player Conquest while a rendering issue is open.
 
-To build a Linux package, use UE 5.8.3 and a full clone with the pinned submodule and Git LFS files. Run `unreal/Tools/ww2-ffi.sh build` to install the Linux Rust bridge. Build the server with `cargo +1.99.0 build --locked --release -p ww2-server` in the native Rust workspace (server revision `be3cbc57`). To reuse an existing server build, set `TC_PACKAGE_SERVER` to the absolute path to that executable. For the packaged host, provide npm and set `TC_WORLD_NODE` to the official Linux x64 Node 22 distribution’s `bin/node` with its license intact. Set `TC_PACKAGE_WORK` and `TC_PACKAGE_OUT` to dedicated build and output directories, then run `unreal/Tools/tc-package-linux.sh build`.
+To build a Linux package, use UE 5.9 and a full clone with the pinned submodule and Git LFS files. Run `unreal/Tools/ww2-ffi.sh build` to install the Linux Rust bridge. Build the server with `cargo +1.99.0 build --locked --release -p ww2-server` in the native Rust workspace (server revision `be3cbc57`). To reuse an existing server build, set `TC_PACKAGE_SERVER` to the absolute path to that executable. For the packaged host, provide npm and set `TC_WORLD_NODE` to the official Linux x64 Node 22 distribution’s `bin/node` with its license intact. Set `TC_PACKAGE_WORK` and `TC_PACKAGE_OUT` to dedicated build and output directories, then run `unreal/Tools/tc-package-linux.sh build`.
 
 ## Original milestones
 

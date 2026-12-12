@@ -9,7 +9,7 @@
 # PythonScriptPlugin whose Content/Models links to unreal/Content/Models)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../../.." && pwd)
-UE=${UE:-$HOME/Applications/UnrealEngine-5.8.3}; PROJECT=${PROJECT:-$REPO/unreal/ThreeCrossroads.uproject}
+UE=${UE:-$HOME/Applications/UnrealEngine-5.9.0}; PROJECT=${PROJECT:-$REPO/unreal/ThreeCrossroads.uproject}
 cmd=$1; shift
 case $cmd in
   shoot) node "$HERE/shoot.mjs" --three "$2" --out "$1/$3" --profile "$1/$3/.chromium-profile" --assets "$4" ;;
