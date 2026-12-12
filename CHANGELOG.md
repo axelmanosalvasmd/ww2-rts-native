@@ -8,6 +8,8 @@ Unreleased entries that are not yet collected live in `changelog.d/`, one file p
 
 ## Unreleased
 
+- Fix a slow quit from the Linux menu. The launcher lets Unreal prepare global shaders as needed. On a CPU-limited RTX 4060 desktop, Unreal took 0.38 seconds to exit after Quit in the test that previously took 42 seconds. Keep material precaching on and show infantry and buildings alongside their icons on a first visit with an empty graphics cache.
+
 - Prevent a port conflict when a second guest joins on the same computer or Unreal Editor is already open. The Windows and Mac launchers leave the editor’s local MCP server off during play. A packaged Linux host and two Linux guests each accepted 164 World Conquest updates with no rejected updates or resyncs. Native Windows and Mac verification remains open.
 
 - Bring the Blender artwork into the Unreal 5.9 client with the Mac shader fixes. Keep the improved lighting, water and infantry colours. Correct 92 numeric expressions across 14 materials and material functions, including the water shadow and distant uniform shaders. Linux packaging now checks the saved material code for the decimal pairs that break Metal builds.

@@ -120,6 +120,15 @@ if [[ "$CHECK_ONLY" == 1 ]]; then say "ready: $BIN, rendering: $RENDER, server $
 
 mkdir -p "$USER_DIR" && chmod 700 "$USER_DIR" || die "cannot create the user folder $USER_DIR"
 ARGS=(ThreeCrossroads -UserDir="$USER_DIR/" -TCServer="$SERVER" -TCRoom="$ROOM")
+# Avoid waiting for unused global shaders at exit. Draw units on first use
+# even while Unreal is preparing their materials in the background.
+if [[ "$RENDER" != none ]]; then
+	for setting in GlobalShaders ProxyCreationStrategy; do
+		if [[ "${EXTRA[*],,}" != *"r.psoprecache.${setting,,}="* ]]; then
+			ARGS+=("-ini:Engine:[SystemSettings]:r.PSOPrecache.$setting=0")
+		fi
+	done
+fi
 if [[ -n "$NAME" ]]; then ARGS+=(-TCName="$NAME"); fi
 if [[ "$SPECTATE" == 1 ]]; then ARGS+=(-TCSpectate); else ARGS+=(-TCSeat="$SEAT"); fi
 exec "$BIN" "${ARGS[@]}" "${EXTRA[@]+"${EXTRA[@]}"}"

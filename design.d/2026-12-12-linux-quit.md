@@ -1,0 +1,9 @@
+## Linux startup and shutdown
+
+Unreal 5.9 waits for queued global compute pipelines to compile when the game exits. After a short visit to the menu the window closed promptly, but the game and its local host could stay alive. A thread trace showed the main thread waiting for work in the NVIDIA shader compiler.
+
+The packaged Linux launcher sets `r.PSOPrecache.GlobalShaders=0` for rendered clients. Unreal still precaches material pipelines. A global shader may compile on its first use. Headless clients, explicit overrides and editor settings are unchanged. To compare with eager global precompilation, run `./play.sh -- '-ini:Engine:[SystemSettings]:r.PSOPrecache.GlobalShaders=1'`.
+
+The reproduction used loiko-linux, an RTX 4060, UE 5.9 Preview 1, seed 3936341, a 1920 × 1080 desktop and 90% of one CPU. Open the English menu, switch to Spanish and back, choose World Conquest, add an AI player and quit before starting a match. The log interval from the quit request to engine exit was 49.94 seconds on first launch, 42.34 seconds with the same settings and 0.38 seconds with the override. These observations cover menu shutdown under that limit only. In a separate Huge World Conquest run on the Intel renderer, the host and two headless guests each accepted 163 updates with no refusals or resyncs.
+
+With a fresh NVIDIA cache and the default delayed proxy creation, the first close-up of the base showed icons on empty ground while materials compiled. Set `r.PSOPrecache.ProxyCreationStrategy=0` in the same launcher. This can pause a frame on first use, but it keeps the models visible. The same six-camera tour on Three Crossroads with a separate empty cache showed the squads and both buildings in the first close-up. All 457 snapshots agreed between decoders. The launcher respects explicit overrides for either option independently.

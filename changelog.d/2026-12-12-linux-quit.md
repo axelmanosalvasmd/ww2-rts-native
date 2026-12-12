@@ -1,0 +1,1 @@
+- Fix a slow quit from the Linux menu. The launcher lets Unreal prepare global shaders as needed. On a CPU-limited RTX 4060 desktop, Unreal took 0.38 seconds to exit after Quit in the test that previously took 42 seconds. Keep material precaching on and show infantry and buildings alongside their icons on a first visit with an empty graphics cache.
