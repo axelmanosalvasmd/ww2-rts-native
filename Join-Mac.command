@@ -30,4 +30,4 @@ if ! grep -q '^Result: Succeeded' "$log"; then
 fi
 rm -f "$log"
 if [[ "${1:-}" == --build-only ]]; then exit 0; fi
-exec "$editor" "$project" -game -TCGuest -nosplash
+exec "$editor" "$project" -game -TCGuest -nosplash "-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False"

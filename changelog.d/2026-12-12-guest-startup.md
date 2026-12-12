@@ -1,0 +1,1 @@
+- Prevent a port conflict when a second guest joins on the same computer or Unreal Editor is already open. The Windows and Mac launchers leave the editor’s local MCP server off during play. A packaged Linux host and two Linux guests each accepted 164 World Conquest updates with no rejected updates or resyncs. Native Windows and Mac verification remains open.

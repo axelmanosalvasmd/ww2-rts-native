@@ -18,7 +18,7 @@ echo Building the Unreal guest. The first build takes longer.
 call "%BUILD%" ThreeCrossroadsEditor Win64 Development -Project="%PROJECT%" -WaitMutex -DisableUnity -NoHotReload
 if errorlevel 1 goto :failed
 if /i "%~1"=="--build-only" exit /b 0
-"%EDITOR%" "%PROJECT%" -game -TCGuest -nosplash
+"%EDITOR%" "%PROJECT%" -game -TCGuest -nosplash "-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False"
 if errorlevel 1 goto :failed
 exit /b 0
 

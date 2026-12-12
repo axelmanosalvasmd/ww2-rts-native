@@ -14,6 +14,8 @@ The base infantry material retains the original linear faction tint. The overhea
 
 ## Three Crossroads desktop multiplayer (2026-12-12)
 
+The [guest launchers](design.d/2026-12-12-guest-startup.md) turn off automatic startup of the local editor service during play. Multiple guests can join from the same machine without competing for port 8000. The regular editor keeps its configured behaviour.
+
 Unreal discards static mesh render data in a cooked headless client, including meshes marked for CPU access. Skip the draw pass for remembered buildings and wrecks in that configuration. Keep the snapshot data, fog updates and normal damage rendering on desktop clients. The editor retains mesh buffers for geometry tests.
 
 The World Conquest ending test waits for the host’s save list to include the new campaign during play. The save confirmation and lobby update arrive separately. Ending the setup match between them can enqueue two copies of the old result. The test still requires the final map reveal before the victory report for all three players.
