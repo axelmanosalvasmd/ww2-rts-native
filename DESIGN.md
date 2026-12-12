@@ -1,3 +1,7 @@
+## Three Crossroads desktop multiplayer (2026-12-12)
+
+Private Conquest and World Conquest use a Linux host and two or three human seats in total. Source guests launch the Unreal editor target with `-game -TCGuest`. They connect only after the player accepts an invite. They use the C++ client path without a local simulation, server or Rust archive. Local map previews use validated keys from the pinned map catalogue. The portable content in Git LFS lets each desktop compile from the same source and load the same assets. The generation scripts remain under `unreal/Tools`.
+
 ## Shared authored mission state (2026-10-17)
 
 Use one complete authored v2 checkpoint owner with a required execution clock. Reuse the existing timed evaluator for canonical restoration and preserve public-only spectator projection. Ordinary non-authored saves stay v1; legacy authored owners are explicitly refused. The [state reconciliation](design.d/2026-10-17-scenario-owner-reconciliation.md) records the schema and validation choice.

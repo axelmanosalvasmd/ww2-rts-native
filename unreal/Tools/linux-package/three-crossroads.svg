@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Three Crossroads</title>
+  <defs>
+    <linearGradient id="field" x2="0" y2="1">
+      <stop stop-color="#253d38"/>
+      <stop offset="1" stop-color="#0e191a"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#field)" stroke="#536961" stroke-width="3"/>
+  <g fill="none" stroke="#edc36d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 51 64 31 100 51"/>
+    <path d="M28 74 64 54 100 74"/>
+    <path d="M28 97 64 77 100 97"/>
+  </g>
+</svg>

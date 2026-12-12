@@ -15,3 +15,9 @@ unreal/**/*.tga filter=lfs diff=lfs merge=lfs -text
 unreal/**/*.exr filter=lfs diff=lfs merge=lfs -text
 unreal/**/*.wav filter=lfs diff=lfs merge=lfs -text
 unreal/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+unreal/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+unreal/Content/Models/Motion/FarFigures.bin filter=lfs diff=lfs merge=lfs -text
+unreal/Content/**/*.json text eol=lf
+unreal/**/*.sh text eol=lf
+Join-Mac.command text eol=lf
+Join-Windows.cmd text eol=crlf

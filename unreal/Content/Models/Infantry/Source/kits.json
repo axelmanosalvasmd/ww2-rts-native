@@ -1,0 +1,5077 @@
+{
+ "format": "ww2-infantry-unreal-v1",
+ "generator": "ww2-rts-native unreal/Tools/models/infantry/export-infantry.mjs",
+ "reference": {
+  "retopoGlbSha256": "aaa7eb917e8468cdfe2d59195bdf33fc3b44aceb0747b9ef8be872d7d055cff5",
+  "payload": {
+   "format": "ww2-infantry-skin-v1",
+   "blender": "5.2.2 LTS",
+   "bones": [
+    "pelvis",
+    "chest",
+    "head",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R"
+   ],
+   "sourceHash": "aaa7eb917e8468cdfe2d59195bdf33fc3b44aceb0747b9ef8be872d7d055cff5"
+  },
+  "infantry-v3-color.jpg": "43983c18867048971551c07b6eeaf5e5a54178f71c865ae89440c1983c23d5f2",
+  "infantry-v3-normal.jpg": "52c2ff4209c3dab117fb1ab1bccf7eacf935fca363a6b5fc85c45aa2af48e75e",
+  "rigBlendSha256": "9cf8c6785bee9943f28cf2a5e4c42d7a20f2e639bbcb7e46ccfad53bd5679582"
+ },
+ "axes": "glTF files keep the reference axes (+x forward, +y up, +z right, metres); the Unreal glTF importer maps (x, y, z) to (x, z, y), which is the project convention ToWorld(x, z, y) * 100",
+ "bones": [
+  "root",
+  "pelvis",
+  "chest",
+  "head",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "upper_arm_L",
+  "forearm_L",
+  "hand_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "upper_arm_R",
+  "forearm_R",
+  "hand_R",
+  "head_gear",
+  "grip_L",
+  "grip_R",
+  "weapon",
+  "sling",
+  "item_0",
+  "item_1",
+  "item_2",
+  "item_3",
+  "spine_0",
+  "spine_1",
+  "spine_2",
+  "spine_3",
+  "hose_0",
+  "hose_1"
+ ],
+ "body": {
+  "file": "SK_Infantry.glb",
+  "sha256": "dc62fcc5137dc8f7ae18d4cef163fc117b3870baa3284fb19b44f17b8f3e1f67",
+  "vertices": 7580,
+  "triangles": 5738,
+  "sections": [
+   5470,
+   268
+  ],
+  "bones": [
+   "root",
+   "pelvis",
+   "chest",
+   "head",
+   "thigh_L",
+   "shin_L",
+   "foot_L",
+   "upper_arm_L",
+   "forearm_L",
+   "hand_L",
+   "thigh_R",
+   "shin_R",
+   "foot_R",
+   "upper_arm_R",
+   "forearm_R",
+   "hand_R",
+   "head_gear",
+   "grip_L",
+   "grip_R",
+   "weapon",
+   "sling",
+   "item_0",
+   "item_1",
+   "item_2",
+   "item_3",
+   "spine_0",
+   "spine_1",
+   "spine_2",
+   "spine_3",
+   "hose_0",
+   "hose_1"
+  ]
+ },
+ "crowdBody": {
+  "file": "SM_InfantryCrowdBody.glb",
+  "sha256": "296e138bf01860e7c37bf23f83f92985a1315a263f297d9f576209944853326e",
+  "vertices": 7580,
+  "triangles": 5470,
+  "uvChannels": [
+   "atlas",
+   "joints 0-1",
+   "joints 2-3",
+   "weights 0-1",
+   "weights 2-3"
+  ]
+ },
+ "crowdCrown": {
+  "file": "SM_InfantryCrowdCrown.glb",
+  "sha256": "ceacb9b3e96dc78ca2273a40d122c4397404eea4b9f82b6baf371c6afb91ace6",
+  "vertices": 7580,
+  "triangles": 268,
+  "uvChannels": [
+   "atlas",
+   "joints 0-1",
+   "joints 2-3",
+   "weights 0-1",
+   "weights 2-3"
+  ]
+ },
+ "meshes": [
+  {
+   "name": "grip-l",
+   "file": "Kit/grip-l.glb",
+   "sha256": "e83ce6ada6154e8bc60f1dbe5ad4eecc50567686b3c807371cfcbae609ff952e",
+   "vertices": 392,
+   "triangles": 646,
+   "materials": [
+    "plain"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "grip-r",
+   "file": "Kit/grip-r.glb",
+   "sha256": "249716e3120af759699631fccbd7804577fda0a1906da51d2a26837c9f968b30",
+   "vertices": 392,
+   "triangles": 646,
+   "materials": [
+    "plain"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "head-m1-us",
+   "file": "Kit/head-m1-us.glb",
+   "sha256": "394c283820323fc04b8a136d783e3aad8283b4faf30197c8f0ca0e0453348047",
+   "vertices": 618,
+   "triangles": 1072,
+   "materials": [
+    "plain",
+    "armor-paint"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "weapon-smg-thompson-us",
+   "file": "Kit/weapon-smg-thompson-us.glb",
+   "sha256": "2ed10405d0db4a22611738e855cbf510577329664bda91034c0a27e0455c5bd7",
+   "vertices": 848,
+   "triangles": 580,
+   "materials": [
+    "plain",
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "item-shovel-us",
+   "file": "Kit/item-shovel-us.glb",
+   "sha256": "0fbf15c81e753a83f34799c84bccfa069f36a233c2e1f09f6da04886718d3aaf",
+   "vertices": 88,
+   "triangles": 48,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "weapon-rifle-garand-us",
+   "file": "Kit/weapon-rifle-garand-us.glb",
+   "sha256": "01132cce32715dc1a4cc681f938dee164fefda595b6cc004cf3b2d5bd13634e6",
+   "vertices": 758,
+   "triangles": 460,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "weapon-smg-mp40-de",
+   "file": "Kit/weapon-smg-mp40-de.glb",
+   "sha256": "f1b351e63c937c1aa0d3aec960760827545dd7625975e3e6a1843fa7177e1138",
+   "vertices": 1164,
+   "triangles": 688,
+   "materials": [
+    "plain",
+    "gunmetal"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "item-shovel-de",
+   "file": "Kit/item-shovel-de.glb",
+   "sha256": "73bcdd9285cef2f61e4236041a5e28de20f8fde33c64ddeda5b4d0230a5995db",
+   "vertices": 88,
+   "triangles": 48,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "weapon-rifle-kar98-de",
+   "file": "Kit/weapon-rifle-kar98-de.glb",
+   "sha256": "9c47f4f920e360cd0d555e021dea16be40e48a039e3c4401cdc8bbd9fad7b244",
+   "vertices": 1106,
+   "triangles": 712,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "head-ssh40-su",
+   "file": "Kit/head-ssh40-su.glb",
+   "sha256": "7c44ec69a7b1a2a2755c9bec18756d78299620781910361ab1eb8cf2a8686164",
+   "vertices": 618,
+   "triangles": 1072,
+   "materials": [
+    "plain",
+    "armor-paint"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-smg-ppsh-su",
+   "file": "Kit/weapon-smg-ppsh-su.glb",
+   "sha256": "1344d58d28f07fb31db9679f6eb030396d191ddb2cba13174676405dd6fd0b11",
+   "vertices": 760,
+   "triangles": 480,
+   "materials": [
+    "plain",
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "item-shovel-su",
+   "file": "Kit/item-shovel-su.glb",
+   "sha256": "21797cc7ef52fc13f5107a7cb5a5554a6726b27fe2a2959b7f172c6b751eaad0",
+   "vertices": 88,
+   "triangles": 48,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-rifle-mosin-su",
+   "file": "Kit/weapon-rifle-mosin-su.glb",
+   "sha256": "d171c5a164fdf09f4b19b041f3708b24a2d53eb7707459df08aaa052eb57111b",
+   "vertices": 1114,
+   "triangles": 715,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "head-brodie-uk",
+   "file": "Kit/head-brodie-uk.glb",
+   "sha256": "5e390958e44604ef5116a6eb700858bbf88fe609cf0e1006bf3115b8e12fd0eb",
+   "vertices": 618,
+   "triangles": 1072,
+   "materials": [
+    "plain",
+    "armor-paint"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "weapon-smg-sten-uk",
+   "file": "Kit/weapon-smg-sten-uk.glb",
+   "sha256": "3e33484e833cb3233552ff8409c73847b599448c0db5c00900cb95e7a5218410",
+   "vertices": 454,
+   "triangles": 276,
+   "materials": [
+    "plain",
+    "gunmetal"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "item-shovel-uk",
+   "file": "Kit/item-shovel-uk.glb",
+   "sha256": "c0bcef143533085acb641e981a1f4697cf8da4aff48a1d92eff089741e84ba9d",
+   "vertices": 88,
+   "triangles": 48,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "weapon-rifle-lee-uk",
+   "file": "Kit/weapon-rifle-lee-uk.glb",
+   "sha256": "00078ef799a3e9537a9e5630f694da0c7bdaeb7dcfa2ff03343940fd85dbc675",
+   "vertices": 1130,
+   "triangles": 724,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "weapon-bren-bren-uk",
+   "file": "Kit/weapon-bren-bren-uk.glb",
+   "sha256": "ab7e5c64f408ac360e2e3f55f47c06319991c1b8866c13cc2d59cd90975b97d9",
+   "vertices": 606,
+   "triangles": 418,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "head-pilotka-su",
+   "file": "Kit/head-pilotka-su.glb",
+   "sha256": "78bff2555690b6076aaeb2661bf681a6a8cc848537c36f4e9f3a9808fa92fe67",
+   "vertices": 461,
+   "triangles": 768,
+   "materials": [
+    "plain",
+    "wool"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "head-beret-uk",
+   "file": "Kit/head-beret-uk.glb",
+   "sha256": "2485b8deabd81099e609bd965c6ccfd3b882e70ed8372f3d80e47a97dfa606eb",
+   "vertices": 490,
+   "triangles": 832,
+   "materials": [
+    "plain",
+    "wool"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "weapon-thompson-thompson-uk",
+   "file": "Kit/weapon-thompson-thompson-uk.glb",
+   "sha256": "16e2afa8fdbaaa6b4f4a7e4f8a07600e1a35272d291e8c1a2d2bfc3698de221d",
+   "vertices": 848,
+   "triangles": 580,
+   "materials": [
+    "plain",
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "weapon-bazooka-bazooka-us",
+   "file": "Kit/weapon-bazooka-bazooka-us.glb",
+   "sha256": "66d6d3461fe1daff84aada55d17e6bfe84cab5956f5d160b5e2d9db4f60dc174",
+   "vertices": 112,
+   "triangles": 72,
+   "materials": [
+    "armor-paint",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "weapon-scoped-m1903-us",
+   "file": "Kit/weapon-scoped-m1903-us.glb",
+   "sha256": "cfb2a0fceff91b09a66e939b1b44abff99343e5561616d2b606d966eaa1cb0ec",
+   "vertices": 1152,
+   "triangles": 744,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "sling-m1carbine-us",
+   "file": "Kit/sling-m1carbine-us.glb",
+   "sha256": "2860f11b587683dd9c817c23072b57cb4fa73b52094e1a912675db8a565c41b6",
+   "vertices": 38,
+   "triangles": 24,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "item-binos",
+   "file": "Kit/item-binos.glb",
+   "sha256": "ab42527382b38302b593b39b8977acd37ba29aba78da2654785ef936327c7c00",
+   "vertices": 28,
+   "triangles": 24,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "weapon-scoped-kar98-de",
+   "file": "Kit/weapon-scoped-kar98-de.glb",
+   "sha256": "69384315181e483d542c6793578634d3cc794c364fdc1dececa038d8a80c6e00",
+   "vertices": 1152,
+   "triangles": 744,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "sling-kar98-de",
+   "file": "Kit/sling-kar98-de.glb",
+   "sha256": "8373b9360c38e865ff7976f153aa507c2f3d873e0d72d270ea10fff4508f1684",
+   "vertices": 38,
+   "triangles": 24,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "head-hood-su",
+   "file": "Kit/head-hood-su.glb",
+   "sha256": "2ddd16c59c3b8928cb846ca7dffda9b96f4cb60570eb6b5fc2d19387844055ab",
+   "vertices": 618,
+   "triangles": 1072,
+   "materials": [
+    "plain",
+    "wool"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-scoped-mosin-su",
+   "file": "Kit/weapon-scoped-mosin-su.glb",
+   "sha256": "0cec737a787d1e0e9a34dcfc0506685a26234f1de69c5494948799ef1e985ef0",
+   "vertices": 1152,
+   "triangles": 744,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "sling-mosin-su",
+   "file": "Kit/sling-mosin-su.glb",
+   "sha256": "635736bde0e5ca6cbbdc87f58ddf76e63dd4260dc412e407c1820e17119ee4b9",
+   "vertices": 38,
+   "triangles": 24,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-scoped-no4t-uk",
+   "file": "Kit/weapon-scoped-no4t-uk.glb",
+   "sha256": "a4fa3ee0e5815518535639aa75c957d8fec2ce13112f25e6b2c7a841be0604b7",
+   "vertices": 1200,
+   "triangles": 768,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "sling-lee-uk",
+   "file": "Kit/sling-lee-uk.glb",
+   "sha256": "8aa9dfe3e1066dd3991a9bb68157fc3dd516357a815e2f9f23c9512f7f39d613",
+   "vertices": 38,
+   "triangles": 24,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "kit-engineer-0-us",
+   "file": "Kit/kit-engineer-0-us.glb",
+   "sha256": "d065665caf5e7b617eafdff2394bffb19be1f6fa2d81aac3cda37af2a4ea3485",
+   "vertices": 44,
+   "triangles": 70,
+   "materials": [
+    "canvas"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "kit-engineer-1-us-su-uk",
+   "file": "Kit/kit-engineer-1-us-su-uk.glb",
+   "sha256": "4ea13b783f215e8b55766b01bc4e46e996f5c859fd3eb93fc6afd255c96a14b4",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "kit-engineer-2-us",
+   "file": "Kit/kit-engineer-2-us.glb",
+   "sha256": "23a3e4603171ec3ae4f3079568a22f51e88540163a09be099f59ab21ac3c5c24",
+   "vertices": 10,
+   "triangles": 8,
+   "materials": [
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "weapon-carbine-m1carbine-us",
+   "file": "Kit/weapon-carbine-m1carbine-us.glb",
+   "sha256": "3bcd2bc23469b0c55033c1fa980d8575fa2a5e7acc90c1dfccf44b9422ecea79",
+   "vertices": 782,
+   "triangles": 472,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "kit-engineer-0-de",
+   "file": "Kit/kit-engineer-0-de.glb",
+   "sha256": "7458526bd4ed9c8f47141c15155c2229539bda609ac1d8da539870549d14e43d",
+   "vertices": 44,
+   "triangles": 70,
+   "materials": [
+    "canvas"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-engineer-1-de",
+   "file": "Kit/kit-engineer-1-de.glb",
+   "sha256": "65bf6db410a30cc754d629f6e828927668ec1e2574c9abc83eb59bf9290eb9ba",
+   "vertices": 38,
+   "triangles": 24,
+   "materials": [
+    "armor-paint",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-engineer-0-su",
+   "file": "Kit/kit-engineer-0-su.glb",
+   "sha256": "e761fe0f6e3eb0f7c78b69fce6eb1c521e18cb1aa8dba60ea2506ea0a83d4fc2",
+   "vertices": 44,
+   "triangles": 70,
+   "materials": [
+    "canvas"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "kit-engineer-2-su",
+   "file": "Kit/kit-engineer-2-su.glb",
+   "sha256": "ad94e8edca3ceb1b9133e0fcf29f7ea06e0a2d9d692c93fb6f0038172ea3d686",
+   "vertices": 10,
+   "triangles": 8,
+   "materials": [
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-carbine-mosin-su",
+   "file": "Kit/weapon-carbine-mosin-su.glb",
+   "sha256": "c8148b07ec1cb6842eb13e94896946febc1561dda5b051b718c47d34b5514cd3",
+   "vertices": 1106,
+   "triangles": 712,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "kit-engineer-0-uk",
+   "file": "Kit/kit-engineer-0-uk.glb",
+   "sha256": "6601b22614c12396a14b227dd814359c9fe40a5bbd4222f69c52391360cecc95",
+   "vertices": 44,
+   "triangles": 70,
+   "materials": [
+    "canvas"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "kit-engineer-2-uk",
+   "file": "Kit/kit-engineer-2-uk.glb",
+   "sha256": "0001f25018423a16523e41126afa965f91575b3880c643346dd5d6bd2dace9d3",
+   "vertices": 10,
+   "triangles": 8,
+   "materials": [
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "kit-flamer-0-us-uk",
+   "file": "Kit/kit-flamer-0-us-uk.glb",
+   "sha256": "85dccb8e655088669761eafed2129bed5385506a27bb697268127624647f4cd5",
+   "vertices": 196,
+   "triangles": 384,
+   "materials": [
+    "armor-paint"
+   ],
+   "factions": [
+    0,
+    3
+   ]
+  },
+  {
+   "name": "kit-flamer-1-us-uk",
+   "file": "Kit/kit-flamer-1-us-uk.glb",
+   "sha256": "388008a40378afda052e7f22a722785fca40b539fadb03871f8a5d8de833c8a3",
+   "vertices": 194,
+   "triangles": 192,
+   "materials": [
+    "armor-paint"
+   ],
+   "factions": [
+    0,
+    3
+   ]
+  },
+  {
+   "name": "kit-flamer-2-us-uk",
+   "file": "Kit/kit-flamer-2-us-uk.glb",
+   "sha256": "d7ba868c4db9764bb8905fb25040325b694774e088646b482dd8cb85a7461c5b",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    3
+   ]
+  },
+  {
+   "name": "weapon-flamer-m2-us",
+   "file": "Kit/weapon-flamer-m2-us.glb",
+   "sha256": "187bc4537f6350783ad1a7398ceea23ede18035ab95931bcc002375dda852445",
+   "vertices": 136,
+   "triangles": 104,
+   "materials": [
+    "armor-paint",
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "hose",
+   "file": "Kit/hose.glb",
+   "sha256": "d3b6babdcb333a183ea3a3d91b31ef9c249a6f80a96779561c78e1bb6f900f93",
+   "vertices": 10,
+   "triangles": 10,
+   "materials": [
+    "rubber"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "kit-flamer-0-de",
+   "file": "Kit/kit-flamer-0-de.glb",
+   "sha256": "7b66c44de75adf9e46a08c565fc2c3e20e7ca0c6f4b8ed0fd3cdaf07773a704f",
+   "vertices": 194,
+   "triangles": 192,
+   "materials": [
+    "armor-paint"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-flamer-1-de",
+   "file": "Kit/kit-flamer-1-de.glb",
+   "sha256": "57c017469d84598e12082f7f8babf9419cd1c73c04f9468583111b602ddff67e",
+   "vertices": 98,
+   "triangles": 192,
+   "materials": [
+    "armor-paint"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-flamer-2-de",
+   "file": "Kit/kit-flamer-2-de.glb",
+   "sha256": "e725b7e7845052af03cf40eee072be48e35c67811422f334f6c9256391ac3dda",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-flamer-3-de",
+   "file": "Kit/kit-flamer-3-de.glb",
+   "sha256": "0006f7eaada39de3568c460d59b6895c416d01b141a0b3312a50fa74600b7f6b",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "weapon-flamer-fmw41-de",
+   "file": "Kit/weapon-flamer-fmw41-de.glb",
+   "sha256": "dd56dc1e5f115c8e52124eaebd2bba8759bf06a075b91bee9a24aa4a5ec8be7a",
+   "vertices": 138,
+   "triangles": 96,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "kit-flamer-0-su",
+   "file": "Kit/kit-flamer-0-su.glb",
+   "sha256": "4837074c3369b48e260e3f3b66d57c3d58f9bc4c9af9638cc123597e1d159be7",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "canvas"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "kit-flamer-1-su",
+   "file": "Kit/kit-flamer-1-su.glb",
+   "sha256": "b3ef0e78b47e6409c0ecd5d55f00bc645aef8f14bd0f06b172d720a393ae5959",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "leather"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "kit-flamer-2-su",
+   "file": "Kit/kit-flamer-2-su.glb",
+   "sha256": "42c78e8580480a6828898df7b23af49b37bb7fd60a14ee85db5608ee91083519",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "leather"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "kit-flamer-3-su",
+   "file": "Kit/kit-flamer-3-su.glb",
+   "sha256": "b72fea00261ef32aa092559888a3e8e95effb4f31eb8a84f8cd8e746c6bafd76",
+   "vertices": 40,
+   "triangles": 24,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-flamer-roks2-su",
+   "file": "Kit/weapon-flamer-roks2-su.glb",
+   "sha256": "f57314278208afc9741eb1cb777755c7071b15b8774d128cdc328a8987b1bc8a",
+   "vertices": 114,
+   "triangles": 84,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "weapon-flamer-flamer-uk",
+   "file": "Kit/weapon-flamer-flamer-uk.glb",
+   "sha256": "77d0288e0382f3bb804319327af45d7542404a3df296645f34abaeaaa44915ad",
+   "vertices": 138,
+   "triangles": 96,
+   "materials": [
+    "gunmetal",
+    "wood"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "item-can-us",
+   "file": "Kit/item-can-us.glb",
+   "sha256": "fc1b80131c290b47409d57454b2ce5ddd06fc128c88b566a38c1fe2f56bf5939",
+   "vertices": 48,
+   "triangles": 24,
+   "materials": [
+    "armor-paint",
+    "gunmetal"
+   ],
+   "factions": [
+    0
+   ]
+  },
+  {
+   "name": "item-belt",
+   "file": "Kit/item-belt.glb",
+   "sha256": "70b6b2f343cb27b776def66af683628105fd308930ef39135e1454d2c10babad",
+   "vertices": 24,
+   "triangles": 12,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "item-can-de",
+   "file": "Kit/item-can-de.glb",
+   "sha256": "20b6cb5a6ec5053a5f228387ee06912b37e4b9d060ad9d4c8194452a37367f1a",
+   "vertices": 48,
+   "triangles": 24,
+   "materials": [
+    "armor-paint",
+    "gunmetal"
+   ],
+   "factions": [
+    1
+   ]
+  },
+  {
+   "name": "item-can-su",
+   "file": "Kit/item-can-su.glb",
+   "sha256": "eb1156676eb4d97b6484eeb00adc416b912c1651c708eff40b78c10a1a4fb6f8",
+   "vertices": 48,
+   "triangles": 24,
+   "materials": [
+    "armor-paint",
+    "gunmetal"
+   ],
+   "factions": [
+    2
+   ]
+  },
+  {
+   "name": "item-can-uk",
+   "file": "Kit/item-can-uk.glb",
+   "sha256": "a192d4eee741b39f426285f833e4620d1a25c68fec7b46ae4c3f0f85f824f185",
+   "vertices": 48,
+   "triangles": 24,
+   "materials": [
+    "armor-paint",
+    "gunmetal"
+   ],
+   "factions": [
+    3
+   ]
+  },
+  {
+   "name": "item-bomb",
+   "file": "Kit/item-bomb.glb",
+   "sha256": "9c55aa7368586a8beaea7f604ecaebcf9abff340f2b3b7f68c949bd8263a70b3",
+   "vertices": 59,
+   "triangles": 60,
+   "materials": [
+    "armor-paint"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "item-round",
+   "file": "Kit/item-round.glb",
+   "sha256": "0e372a894757a5d38fbd66dbdf5a6cddb8b45b84ea4ee42286e6a300d2f703ae",
+   "vertices": 80,
+   "triangles": 48,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "item-clip",
+   "file": "Kit/item-clip.glb",
+   "sha256": "16a15acd3416239452d149c0464fad3fdc14a729a9f2d20b134dbce1d3462892",
+   "vertices": 48,
+   "triangles": 24,
+   "materials": [
+    "gunmetal"
+   ],
+   "factions": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "kits": [
+  {
+   "type": "rifle",
+   "fac": 0,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-thompson-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 0,
+   "slot": 1,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-garand-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 0,
+   "slot": 2,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-garand-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 0,
+   "slot": 3,
+   "job": "rifleC",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-garand-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 1,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-mp40-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 1,
+   "slot": 1,
+   "job": "rifle",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 1,
+   "slot": 2,
+   "job": "rifleB",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 1,
+   "slot": 3,
+   "job": "rifleC",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 2,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-ppsh-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 2,
+   "slot": 1,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 2,
+   "slot": 2,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 2,
+   "slot": 3,
+   "job": "rifleC",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 3,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-sten-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 3,
+   "slot": 1,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 3,
+   "slot": 2,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 3,
+   "slot": 3,
+   "job": "rifleC",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "rifle",
+   "fac": 3,
+   "slot": 4,
+   "job": "bren",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-bren-bren-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "conscript",
+   "fac": 2,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-ppsh-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "conscript",
+   "fac": 2,
+   "slot": 1,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-pilotka-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "conscript",
+   "fac": 2,
+   "slot": 2,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-pilotka-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "conscript",
+   "fac": 2,
+   "slot": 3,
+   "job": "rifleC",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-pilotka-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "commando",
+   "fac": 3,
+   "slot": 0,
+   "job": "leader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-beret-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-sten-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "commando",
+   "fac": 3,
+   "slot": 1,
+   "job": "tommy",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-beret-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-thompson-thompson-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "commando",
+   "fac": 3,
+   "slot": 2,
+   "job": "bren",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-beret-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-bren-bren-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "commando",
+   "fac": 3,
+   "slot": 3,
+   "job": "tommyB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-beret-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-thompson-thompson-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "commando",
+   "fac": 3,
+   "slot": 4,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-beret-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "ranger",
+   "fac": 0,
+   "slot": 0,
+   "job": "smgB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-thompson-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "ranger",
+   "fac": 0,
+   "slot": 1,
+   "job": "bazooka",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-bazooka-bazooka-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "ranger",
+   "fac": 0,
+   "slot": 3,
+   "job": "smg",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-smg-thompson-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 0,
+   "slot": 0,
+   "job": "sniper",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-scoped-m1903-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 0,
+   "slot": 1,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 1,
+   "slot": 0,
+   "job": "sniper",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-scoped-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 1,
+   "slot": 1,
+   "job": "spotter",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 2,
+   "slot": 0,
+   "job": "sniper",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-hood-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-scoped-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 2,
+   "slot": 1,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-hood-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 3,
+   "slot": 0,
+   "job": "sniper",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-scoped-no4t-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "sniper",
+   "fac": 3,
+   "slot": 1,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "engineer",
+   "fac": 0,
+   "slot": 0,
+   "job": "engineer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-us"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 0,
+   "slot": 1,
+   "job": "engineerB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-us"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-us"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 1,
+   "slot": 0,
+   "job": "engineer",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-de"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-de"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": [
+    0.76,
+    0.84
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 1,
+   "slot": 1,
+   "job": "engineerB",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-de"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-de"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-de"
+    }
+   ],
+   "kitHeights": [
+    0.76,
+    0.84
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 2,
+   "slot": 0,
+   "job": "engineer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-su"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 2,
+   "slot": 1,
+   "job": "engineerB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-su"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-su"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 3,
+   "slot": 0,
+   "job": "engineer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-uk"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "engineer",
+   "fac": 3,
+   "slot": 1,
+   "job": "engineerB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-engineer-0-uk"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-engineer-1-us-su-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-engineer-2-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-shovel-uk"
+    }
+   ],
+   "kitHeights": [
+    0.96,
+    0.86,
+    1.1
+   ]
+  },
+  {
+   "type": "flamer",
+   "fac": 0,
+   "slot": 0,
+   "job": "flamer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-flamer-0-us-uk"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-flamer-1-us-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-flamer-2-us-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-flamer-m2-us"
+    },
+    {
+     "bone": "hose_0",
+     "mesh": "hose"
+    },
+    {
+     "bone": "hose_1",
+     "mesh": "hose"
+    }
+   ],
+   "kitHeights": [
+    0.9,
+    0.92,
+    1.14
+   ]
+  },
+  {
+   "type": "flamer",
+   "fac": 0,
+   "slot": 1,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-garand-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 0,
+   "slot": 2,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-garand-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 1,
+   "slot": 0,
+   "job": "flamer",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-flamer-0-de"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-flamer-1-de"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-flamer-2-de"
+    },
+    {
+     "bone": "spine_3",
+     "mesh": "kit-flamer-3-de"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-flamer-fmw41-de"
+    },
+    {
+     "bone": "hose_0",
+     "mesh": "hose"
+    },
+    {
+     "bone": "hose_1",
+     "mesh": "hose"
+    }
+   ],
+   "kitHeights": [
+    0.9,
+    0.93,
+    0.74,
+    1.06
+   ]
+  },
+  {
+   "type": "flamer",
+   "fac": 1,
+   "slot": 1,
+   "job": "rifleB",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 1,
+   "slot": 2,
+   "job": "rifle",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 2,
+   "slot": 0,
+   "job": "flamer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-flamer-0-su"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-flamer-1-su"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-flamer-2-su"
+    },
+    {
+     "bone": "spine_3",
+     "mesh": "kit-flamer-3-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-flamer-roks2-su"
+    },
+    {
+     "bone": "hose_0",
+     "mesh": "hose"
+    },
+    {
+     "bone": "hose_1",
+     "mesh": "hose"
+    }
+   ],
+   "kitHeights": [
+    0.9,
+    0.8,
+    1,
+    0.7
+   ]
+  },
+  {
+   "type": "flamer",
+   "fac": 2,
+   "slot": 1,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 2,
+   "slot": 2,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 3,
+   "slot": 0,
+   "job": "flamer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "spine_0",
+     "mesh": "kit-flamer-0-us-uk"
+    },
+    {
+     "bone": "spine_1",
+     "mesh": "kit-flamer-1-us-uk"
+    },
+    {
+     "bone": "spine_2",
+     "mesh": "kit-flamer-2-us-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-flamer-flamer-uk"
+    },
+    {
+     "bone": "hose_0",
+     "mesh": "hose"
+    },
+    {
+     "bone": "hose_1",
+     "mesh": "hose"
+    }
+   ],
+   "kitHeights": [
+    0.9,
+    0.92,
+    1.14
+   ]
+  },
+  {
+   "type": "flamer",
+   "fac": 3,
+   "slot": 1,
+   "job": "rifleB",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flamer",
+   "fac": 3,
+   "slot": 2,
+   "job": "rifle",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 0,
+   "slot": 0,
+   "job": "gunner",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 0,
+   "slot": 1,
+   "job": "feeder",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    },
+    {
+     "bone": "item_1",
+     "mesh": "item-belt"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 0,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 1,
+   "slot": 0,
+   "job": "gunner",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 1,
+   "slot": 1,
+   "job": "feeder",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    },
+    {
+     "bone": "item_1",
+     "mesh": "item-belt"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 1,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 2,
+   "slot": 0,
+   "job": "gunner",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 2,
+   "slot": 1,
+   "job": "feeder",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    },
+    {
+     "bone": "item_1",
+     "mesh": "item-belt"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 2,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 3,
+   "slot": 0,
+   "job": "gunner",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 3,
+   "slot": 1,
+   "job": "feeder",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    },
+    {
+     "bone": "item_1",
+     "mesh": "item-belt"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mg",
+   "fac": 3,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 0,
+   "slot": 0,
+   "job": "loader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-bomb"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 0,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 0,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 1,
+   "slot": 0,
+   "job": "loader",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-bomb"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 1,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 1,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 2,
+   "slot": 0,
+   "job": "loader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-bomb"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 2,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 2,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 3,
+   "slot": 0,
+   "job": "loader",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-bomb"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 3,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "mortar",
+   "fac": 3,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 0,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 0,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 0,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 0,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-m1carbine-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 1,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 1,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 1,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 1,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 2,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 2,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 2,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 2,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 3,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 3,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 3,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "at",
+   "fac": 3,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 0,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 0,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 0,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 0,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-m1carbine-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 1,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 1,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 1,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 1,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-kar98-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 2,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 2,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 2,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 2,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-carbine-mosin-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 3,
+   "slot": 0,
+   "job": "layer",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 3,
+   "slot": 1,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-round"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 3,
+   "slot": 2,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "howitzer",
+   "fac": 3,
+   "slot": 3,
+   "job": "carbine",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "weapon",
+     "mesh": "weapon-rifle-lee-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 0,
+   "slot": 0,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-clip"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 0,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-us"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 0,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-m1-us"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-m1carbine-us"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 1,
+   "slot": 0,
+   "job": "shell",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-clip"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 1,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-de"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 1,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0,
+    1
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-kar98-de"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 2,
+   "slot": 0,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-clip"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 2,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-su"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 2,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-ssh40-su"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-mosin-su"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 3,
+   "slot": 0,
+   "job": "shell",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-clip"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 3,
+   "slot": 1,
+   "job": "ammo",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-can-uk"
+    }
+   ],
+   "kitHeights": []
+  },
+  {
+   "type": "flak",
+   "fac": 3,
+   "slot": 2,
+   "job": "spotter",
+   "sections": [
+    0
+   ],
+   "attachments": [
+    {
+     "bone": "grip_L",
+     "mesh": "grip-l"
+    },
+    {
+     "bone": "grip_R",
+     "mesh": "grip-r"
+    },
+    {
+     "bone": "head_gear",
+     "mesh": "head-brodie-uk"
+    },
+    {
+     "bone": "sling",
+     "mesh": "sling-lee-uk"
+    },
+    {
+     "bone": "item_0",
+     "mesh": "item-binos"
+    }
+   ],
+   "kitHeights": []
+  }
+ ],
+ "checks": {
+  "payloadFromRetopo": {
+   "retopoVertices": 7610,
+   "payloadVertices": 7580,
+   "maxDistanceMetres": 5.962066780298615e-8,
+   "tolerance": 0.00002
+  },
+  "kitRigidity": {
+   "kits": 125,
+   "partsChecked": 1536,
+   "partPoseChecks": 40716,
+   "tolerance": "relative 1e-8 per matrix element"
+  }
+ }
+}
