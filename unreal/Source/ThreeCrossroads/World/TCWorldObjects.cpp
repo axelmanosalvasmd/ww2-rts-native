@@ -22,6 +22,8 @@
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "HAL/PlatformProperties.h"
+#include "Misc/App.h"
 #include "Misc/Crc.h"
 #include "StaticMeshResources.h"
 #include "TextureResource.h"
@@ -1242,6 +1244,9 @@ void FTCWorldObjectsView::DrawModels(const FTCWorldObjects& Model, const FTCMatc
 	using namespace TCWorldObjectsImpl;
 	AActor* A = Actor.Get();
 	if (!A || !Library.IsLoaded()) return;
+	// Cooked headless clients discard static mesh render data, even for CPU-readable buildings.
+	// Keep the remembered state, but skip drawing ghosts and wrecks just as we skip live units.
+	if (FPlatformProperties::RequiresCookedData() && !FApp::CanEverRender()) return;
 	TMap<UInstancedStaticMeshComponent*, FBatch> Batches;
 	GhostsDrawn = WrecksDrawn = ModelInstances = ModelsMissing = 0;
 	auto Comp = [&](const FTCModelPart& Part, bool bFaded, bool bWreck) -> UInstancedStaticMeshComponent*

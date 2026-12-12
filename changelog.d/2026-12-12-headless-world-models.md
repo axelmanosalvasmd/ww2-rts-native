@@ -1,0 +1,1 @@
+- Fix two false mesh errors when a headless guest resumed a three-player World Conquest campaign with damaged buildings. Keep remembered buildings in the match state and skip their rendering on clients without graphics.

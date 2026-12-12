@@ -6,6 +6,8 @@ The two landscape treatments depend on map identity and objective layout. The ex
 
 ## Three Crossroads desktop multiplayer (2026-12-12)
 
+Unreal discards static mesh render data in a cooked headless client, including meshes marked for CPU access. Skip the draw pass for remembered buildings and wrecks in that configuration. Keep the snapshot data, fog updates and normal damage rendering on desktop clients. The editor retains mesh buffers for geometry tests.
+
 The World Conquest ending test waits for the host’s save list to include the new campaign during play. The save confirmation and lobby update arrive separately. Ending the setup match between them can enqueue two copies of the old result. The test still requires the final map reveal before the victory report for all three players.
 
 Private Conquest and World Conquest use a Linux host and two or three human seats in total. Source guests launch the Unreal editor target with `-game -TCGuest`. They connect only after the player accepts an invite. They use the C++ client path without a local simulation, server or Rust archive. Local map previews use validated keys from the pinned map catalogue. The portable content in Git LFS lets each desktop compile from the same source and load the same assets. The generation scripts remain under `unreal/Tools`.
