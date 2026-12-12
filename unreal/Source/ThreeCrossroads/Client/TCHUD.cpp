@@ -2068,7 +2068,7 @@ TArray<FTCHudFit::FSelection> FTCHudFit::SelectionRows(const FTCMatchState& S, c
    if (const FTCProductionQueue* Queue=Recruit.QueueOf(Id); Queue && Queue->Types.Num()) { Training++; One=Queue; Owner=U->Owner; }
   if (Training==1)
   {
-   R.Training=FString::Printf(TEXT("Training %s %d%% (%d/5)"),*FTCAlerts::UnitName(S,&Table,One->Types[0],Owner),FMath::RoundToInt(One->Progress*100),One->Types.Num());
+   R.Training=FString::Printf(TEXT("Training %s %d%% (%d/5)"),*FTCAlerts::UnitName(S,&Table,One->Types[0],Owner),FMath::RoundToInt32(One->Progress*100),One->Types.Num());
    R.TrainingProgress=One->Progress;
   }
   else if (Training>1) { R.Training=FString::Printf(TEXT("%d buildings training"),Training); R.TrainingProgress=1; }

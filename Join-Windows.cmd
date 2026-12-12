@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0" || exit /b 1
-if not defined UE_ROOT set "UE_ROOT=%ProgramFiles%\Epic Games\UE_5.8"
+if not defined UE_ROOT set "UE_ROOT=%ProgramFiles%\Epic Games\UE_5.9"
 set "BUILD=%UE_ROOT%\Engine\Build\BatchFiles\Build.bat"
 set "EDITOR=%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe"
 set "PROJECT=%CD%\unreal\ThreeCrossroads.uproject"
@@ -23,7 +23,7 @@ if errorlevel 1 goto :failed
 exit /b 0
 
 :engine
-echo Install Unreal Engine 5.8.3 or set UE_ROOT to the folder containing Engine.
+echo Install Unreal Engine 5.9 or set UE_ROOT to the folder containing Engine.
 goto :failed
 :content
 echo Use a Git clone of the project with Git LFS installed. Check repository access and run git lfs pull.

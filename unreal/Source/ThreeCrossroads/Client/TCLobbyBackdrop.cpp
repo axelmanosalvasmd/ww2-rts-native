@@ -144,7 +144,7 @@ void FTCLobbyBackdrop::Request(const FString& Name)
 		// the host picked another map (or a match started) meanwhile: kept in the cache only
 		if (MyTicket != Ticket || Shown != Name || !bActive) return;
 		Pending = Map; PendingName = Name;
-		UE_LOG(LogTC, Log, TEXT("lobby backdrop: map %s fetched from %s (%d bytes)"), *Name, *Url, Resp->GetContentLength());
+		UE_LOG(LogTC, Log, TEXT("lobby backdrop: map %s fetched from %s (%llu bytes)"), *Name, *Url, static_cast<unsigned long long>(Resp->GetContentLength()));
 	});
 	Req->ProcessRequest();
 }

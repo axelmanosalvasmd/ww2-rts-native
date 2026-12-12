@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repo rebuilds the ww2-rts game natively: a Rust rules core and server, and an Unreal Engine 5.8 client. Read `README.md` and `DESIGN.md` first. The plan and its open work are issue #1 and its sub-issues.
+This repo rebuilds the ww2-rts game natively: a Rust rules core and server, and an Unreal Engine 5.9 client. Read `README.md` and `DESIGN.md` first. The plan and its open work are issue #1 and its sub-issues.
 
 ## Agent coordination
 
