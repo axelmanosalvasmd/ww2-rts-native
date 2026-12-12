@@ -4,6 +4,10 @@ The [Blender library](design.d/2026-12-12-blender-countryside.md) replaces 98 en
 
 The two landscape treatments depend on map identity and objective layout. The existing placement priority for each player's starting town also applies to the new artwork. Simulation, visibility and network rules are unchanged.
 
+Near infantry selection follows the pose shown on screen. The camera needs the original crowd body, crown and 67 attachment GLBs to project each pose after Unreal discards the static mesh CPU buffers. Keep those 69 exports alongside `kits.json` in Git LFS for guests and stage them in the Linux package. Check each export against its catalogue hash and require its exact path in the package manifest. The exporter shares one position buffer across all material sections in each attachment. Collect the indexed vertices from every section once. The skeletal import source is only needed to rebuild the assets.
+
+The base infantry material retains the original linear faction tint. The overhead view applies a separate dye to the uniform once, before the sleeve markings. Check both materials against their own expected values for all four factions.
+
 ## Three Crossroads desktop multiplayer (2026-12-12)
 
 Unreal discards static mesh render data in a cooked headless client, including meshes marked for CPU access. Skip the draw pass for remembered buildings and wrecks in that configuration. Keep the snapshot data, fog updates and normal damage rendering on desktop clients. The editor retains mesh buffers for geometry tests.

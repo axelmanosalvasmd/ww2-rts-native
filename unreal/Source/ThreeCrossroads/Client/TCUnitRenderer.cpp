@@ -460,7 +460,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTCInfantryMaterialLookTest, "ThreeCrossroads.I
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FTCInfantryMaterialLookTest::RunTest(const FString&)
 {
-	// infantry-authored.js tints the atlas by faction/sourceGrey in linear light, with one sRGB texture decode.
+	// The atlas starts with the linear faction/sourceGrey ratio from infantry-authored.js.
+	// Only the overhead crowd look applies make-crowd-look.py's wool dyes.
+	const FLinearColor Dye[] = {
+		FLinearColor(1.93f, 1.73f, 1.37f), FLinearColor(1.94f, 1.72f, 1.43f),
+		FLinearColor(0.84f, 1.31f, 1.54f), FLinearColor(2.18f, 2.31f, 2.49f)
+	};
 	const FLinearColor SourceGrey(FColor(0x5d, 0x66, 0x68));
 	const TCHAR* Tags[] = { TEXT("US"), TEXT("DE"), TEXT("SU"), TEXT("UK") };
 	const FColor Tunics[] = { FColor(0x5f, 0x60, 0x46), FColor(0x5d, 0x66, 0x68), FColor(0x7f, 0x7a, 0x5c), FColor(0x6e, 0x5f, 0x42) };
@@ -471,8 +476,12 @@ bool FTCInfantryMaterialLookTest::RunTest(const FString&)
 		FLinearColor Actual;
 		const FLinearColor Tunic(Tunics[I]);
 		const FLinearColor Expected(Tunic.R / SourceGrey.R, Tunic.G / SourceGrey.G, Tunic.B / SourceGrey.B, 1.f);
-		TestTrue(TEXT("linear faction tint is bound"), Mat->GetVectorParameterValue(FMaterialParameterInfo(TEXT("Tunic")), Actual));
-		TestTrue(TEXT("faction tint uses linear colour ratios"), Actual.Equals(Expected, 2e-6f));
+		const FMaterialParameterInfo Tint(TEXT("Tunic"));
+		auto* Base = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Models/Infantry/Materials/MI_InfantryCrowd_%s"), Tags[I]));
+		if (TestNotNull(TEXT("source crowd material"), Base) && TestTrue(TEXT("source tint is bound"), Base->GetVectorParameterValue(Tint, Actual)))
+			TestTrue(FString::Printf(TEXT("%s source tint uses linear colour ratios"), Tags[I]), Actual.Equals(Expected, 2e-6f));
+		if (TestTrue(TEXT("drawn faction tint is bound"), Mat->GetVectorParameterValue(Tint, Actual)))
+			TestTrue(FString::Printf(TEXT("%s drawn wool applies the faction dye once"), Tags[I]), Actual.Equals(Expected * Dye[I], 2e-6f));
 		for (const TCHAR* Name : { TEXT("InfantryColor"), TEXT("InfantryNormal") })
 		{
 			UTexture* Texture = nullptr;

@@ -1,5 +1,6 @@
 // Models load by object path at runtime, so a successful cook can still leave
 // holes in a faction. Compare the catalogues used for this build with its UFS list.
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -24,6 +25,24 @@ for (const part of [...parts, ...animated]) {
     required.add('ThreeCrossroads/Content/' + name + '.uasset');
   }
 }
+// Picking a nearby soldier uses the vertices and skin weights of the drawn
+// pose. The imported static meshes alone can render it without these files.
+const infantry = 'Infantry/Source/';
+const { crowdBody, crowdCrown, meshes: kitMeshes, kits } = read(infantry + 'kits.json');
+const poseMeshes = [crowdBody, crowdCrown, ...kitMeshes];
+const partsByName = new Set(kitMeshes.map(mesh => mesh.name));
+for (const kit of kits) {
+  for (const { mesh } of kit.attachments) {
+    if (!partsByName.has(mesh)) throw new Error('Unknown infantry attachment: ' + mesh);
+  }
+}
+for (const { file, sha256 } of poseMeshes) {
+  const bytes = readFileSync(join(dir, infantry, file));
+  if (createHash('sha256').update(bytes).digest('hex') !== sha256) {
+    throw new Error('Infantry selection geometry differs from kits.json: ' + file);
+  }
+  required.add('ThreeCrossroads/Content/Models/' + infantry + file);
+}
 const missing = [...required].filter(path => !cooked.has(path));
 if (missing.length) throw new Error('Missing cooked model assets\n' + missing.join('\n'));
-console.log('Verified', originals.size, 'catalogue meshes and', animated.length, 'animated copies with their materials');
+console.log('Verified', originals.size, 'catalogue meshes and', animated.length, 'animated copies with their materials and', poseMeshes.length, 'infantry selection meshes');

@@ -433,10 +433,24 @@ namespace TCSelectionPose
 			}
 			return true;
 		};
-		const auto Primitive = Json->GetArrayField(TEXT("meshes"))[0]->AsObject()->GetArrayField(TEXT("primitives"))[0]->AsObject();
-		const auto Attributes = Primitive->GetObjectField(TEXT("attributes"));
+		const auto& Meshes = Json->GetArrayField(TEXT("meshes"));
+		if (Meshes.IsEmpty()) return Out;
+		const auto& Primitives = Meshes[0]->AsObject()->GetArrayField(TEXT("primitives"));
+		if (Primitives.IsEmpty()) return Out;
+		// export-infantry.mjs shares the vertex buffer but splits indices by material.
+		// Include all visible sections (for example, both hair and headgear).
+		const auto Attributes = Primitives[0]->AsObject()->GetObjectField(TEXT("attributes"));
+		const int32 PositionIndex = Attributes->GetIntegerField(TEXT("POSITION"));
 		TArray<float> Positions, Indices, J01, J23, W01, W23;
-		if (!Read(Attributes->GetIntegerField(TEXT("POSITION")), 3, Positions) || !Read(Primitive->GetIntegerField(TEXT("indices")), 1, Indices)) return Out;
+		if (!Read(PositionIndex, 3, Positions)) return Out;
+		for (const auto& Section : Primitives)
+		{
+			const auto Primitive = Section->AsObject();
+			if (Primitive->GetObjectField(TEXT("attributes"))->GetIntegerField(TEXT("POSITION")) != PositionIndex) return Out;
+			TArray<float> SectionIndices;
+			if (!Read(Primitive->GetIntegerField(TEXT("indices")), 1, SectionIndices)) return Out;
+			Indices.Append(MoveTemp(SectionIndices));
+		}
 		if (bBody && (!Read(Attributes->GetIntegerField(TEXT("TEXCOORD_1")), 2, J01) || !Read(Attributes->GetIntegerField(TEXT("TEXCOORD_2")), 2, J23) ||
 			!Read(Attributes->GetIntegerField(TEXT("TEXCOORD_3")), 2, W01) || !Read(Attributes->GetIntegerField(TEXT("TEXCOORD_4")), 2, W23))) return Out;
 		TArray<bool> Used; Used.Init(false, Positions.Num() / 3);
@@ -743,6 +757,9 @@ bool FTCMouseCaptureTest::RunTest(const FString&)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTCSelectionPoseTest, "ThreeCrossroads.Camera.SelectionPose", EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 bool FTCSelectionPoseTest::RunTest(const FString&)
 {
+	// The two material sections share 618 positions. Only 616 are indexed, 423 in the first section.
+	TestEqual(TEXT("selection includes both visible sections without unused vertices"),
+		TCSelectionPose::Source(TEXT("SM_InfantryKit_head-m1-us")).Num(), 616);
 	const TArray<FBox> Keys = { FBox(FVector(0,0,0), FVector(10,20,30)), FBox(FVector(-20,-10,-5), FVector(30,5,8)) };
 	const TArray<float> Weights = {0,1,0,0, .25f,.75f,0,0};
 	const FBox Mixed = TCSelectionBounds::Blend(Keys, Weights);
