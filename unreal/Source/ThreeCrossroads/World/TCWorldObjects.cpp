@@ -1,4 +1,5 @@
 #include "World/TCWorldObjects.h"
+#include "World/TCMapArt.h"
 #include "World/TCWorld31Controls.h"
 #include "Client/TCGraphics.h"
 #include "Client/TCLighting.h"
@@ -503,6 +504,8 @@ void FTCWorldObjects::BuildCandidates()
 	Map.bWorld = bWorld;
 	if (bWorld) Map.Discovered.assign(Discovered.GetData(), Discovered.GetData() + Discovered.Num());
 	Candidates = TCWorld31Controls::NoScatter() ? std::vector<TCScatterCore::FCandidate>() : TCScatterCore::Candidates(Map);
+	if (!TCWorld31Controls::NoScatter())
+		TCMapArt::Landscape(TCMapArt::Identify(BuiltMap, W, H, bWorld, Points), Map, Candidates);
 	Placed.assign(Candidates.size(), TCScatterCore::FPlaced());
 	for (int32& I : CandidateAt) I = -1;
 	for (TArray<int32>& L : ChunkCandidates) L.Reset();
@@ -521,9 +524,11 @@ void FTCWorldObjects::PlaceProps(const FLive& Live, const TArray<int32>* Cells, 
 {
 	std::vector<std::pair<double, double>> NodeList;
 	for (const TPair<double, double>& P : Nodes) NodeList.push_back({ P.Key, P.Value });
+	const auto Landscape = TCMapArt::Identify(BuiltMap, W, H, bWorld, Points);
 	auto Redo = [&](int32 I)
 	{
-		const TCScatterCore::FPlaced Now = TCScatterCore::Place(Candidates[(size_t)I], Live, NodeList);
+		TCScatterCore::FPlaced Now = TCScatterCore::Place(Candidates[(size_t)I], Live, NodeList);
+		TCMapArt::Colour(Landscape, Candidates[(size_t)I], Now);
 		TCScatterCore::FPlaced& Was = Placed[(size_t)I];
 		const bool bSame = Now.bShown == Was.bShown && (!Now.bShown || (Now.Kind == Was.Kind && FMemory::Memcmp(Now.M, Was.M, sizeof(Now.M)) == 0 && FMemory::Memcmp(Now.Col, Was.Col, sizeof(Now.Col)) == 0));
 		if (!bSame) { Was = Now; DirtyPropChunks.Add(ChunkOf(Candidates[(size_t)I].Cx, Candidates[(size_t)I].Cy)); }

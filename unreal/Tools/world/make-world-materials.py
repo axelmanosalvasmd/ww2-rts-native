@@ -40,7 +40,7 @@ except ImportError:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = '/Game/World'
-TOOL_VERSION = 2
+TOOL_VERSION = 3
 
 FOG_HLSL = '''
 float fog = 1.0;
@@ -57,7 +57,11 @@ float3 gn = normalize(float3(WorldNormal.x, WorldNormal.z, WorldNormal.y));
 float3 an = abs(gn);
 float2 uv = (an.y > 0.5 ? gw.xz : an.x > an.z ? gw.zy : gw.xy) * UVScale;
 float top = smoothstep(0.5, 0.9, gn.y);
-float3 c = Tex.Sample(TexSampler, float2(uv.x, -uv.y)).rgb * Tint;
+float3 pigment = Tex.Sample(TexSampler, float2(uv.x, -uv.y)).rgb;
+// Lift the mortar before the vertex and instance tints. The shared world fog
+// still applies to the entire facade, including its trim and the attic light.
+pigment = lerp(pigment, pigment * 0.77 + float3(0.089,0.076,0.065), Masonry);
+float3 c = pigment * Tint;
 if (Painted > 0.5) {
 	float3 s = saturate(VertexColor.rgb);
 	c *= s * Scale.x;
@@ -75,7 +79,28 @@ if (MapOn > 0.5) {
 	float2 u = UV0;
 	// structures.js roofShader: uv times the instance's ridge and slope lengths, in 1.6 m tiles (custom data 4, 5)
 	if (RoofUV > 0.5) u *= Roof;
-	c *= Map.Sample(MapSampler, float2(u.x, MapFlipY > 0.5 ? 1.0 - u.y : u.y)).rgb;
+	float3 pigment = Map.Sample(MapSampler, float2(u.x, MapFlipY > 0.5 ? 1.0 - u.y : u.y)).rgb;
+	// Leaf clusters share one mask with the sprays on their perimeter.
+	// Temper the deepest greens before the instance and fog multipliers.
+	if (Leaf > 0.5)
+	{
+		bool stalk = (u.x > 0.5 && u.y < 0.5);
+		pigment = stalk ? pigment * 1.2 + float3(0.201, 0.177, 0.062)
+		                : pigment * float3(0.69, 0.72, 0.63) + float3(0.098, 0.145, 0.104);
+		// Roll off the yellow tips together so mip changes do not produce
+		// bright pinpoints in a distant canopy. Keep the straw atlas intact.
+		if (!stalk)
+		{
+			float high = smoothstep(0.31, 0.67, max(pigment.r, pigment.g));
+			pigment = lerp(pigment, float3(0.243, 0.384, 0.184), 0.72 * high);
+		}
+	}
+	if (RoofUV > 0.5)
+	{
+		// Preserve each building's original slate or terracotta hue.
+		pigment = pigment * 1.19 + float3(0.199, 0.171, 0.147);
+	}
+	c *= pigment;
 }
 // props.js: bark takes the grey c.bark (custom data 3), everything else the instance's colour (0..2)
 c *= UseGrey > 0.5 ? float3(Grey, Grey, Grey) : Inst;
@@ -181,7 +206,8 @@ class Maker(object):
             inputs = fog + [inst, ('WorldNormal', self.expr(mat, unreal.MaterialExpressionVertexNormalWS, X, row())),
                             ('VertexColor', self.expr(mat, unreal.MaterialExpressionVertexColor, X, row())), ('Scale', uv(3)),
                             ('Tex', texobj('Surface', tex or white)), ('UVScale', scalar('UVScale', 1.0)), ('Tint', vector('Tint', (1.0, 1.0, 1.0))),
-                            ('TopTint', vector('TopTint', (1.0, 1.0, 1.0))), ('Painted', scalar('Painted', 0.0))]
+                            ('TopTint', vector('TopTint', (1.0, 1.0, 1.0))), ('Painted', scalar('Painted', 0.0)),
+                            ('Masonry', scalar('Masonry', 0.0))]
             code = SURFACE_HLSL
         else:
             roof = self.expr(mat, unreal.MaterialExpressionAppendVector, X + 250, y[0])
@@ -192,6 +218,7 @@ class Maker(object):
             self.map_flip = scalar('MapFlipY', 1.0)
             inputs = fog + [inst, ('Grey', cpd(3, 1.0)), ('Roof', roof), ('VertexColor', self.expr(mat, unreal.MaterialExpressionVertexColor, X, row())),
                             ('Scale', uv(3)), ('UV0', self.map_uv0), ('Map', self.map_tex), ('MapOn', scalar('MapOn', 0.0)), ('MapFlipY', self.map_flip),
+                            ('Leaf', self.expr(mat, unreal.MaterialExpressionConstant, X, row(), r=float(leaf))),
                             ('RoofUV', scalar('RoofUV', 0.0)), ('UseGrey', scalar('UseGrey', 0.0)), ('MaterialColor', vector('MaterialColor', (1.0, 1.0, 1.0)))]
             code = LAMBERT_HLSL
         c = self.custom(mat, code, inputs, T.CMOT_FLOAT3, -600, 0, name)
@@ -280,6 +307,8 @@ def main():
         out = dict(ok=not problems, problems=problems, instances=len(slots))
         json.dump(out, open(args.verify, 'w'), indent=1)
         unreal.log('world materials verify: %s' % json.dumps(out))
+        if problems:
+            raise RuntimeError('world material verification failed, see ' + args.verify)
         return
     mk = Maker()
     masters = {k: mk.master('M_TCWorld' + k.capitalize(), k) for k in ('surface', 'lambert', 'leaf')}
@@ -296,6 +325,11 @@ def main():
         if pname == 'M_TCSurface':
             kind = 'surface'
             scalars = dict(UVScale=sv('UVScale'), Painted=sv('Painted'))
+            if any(u.split('|')[0] in {'piece/wall', 'piece/brick', 'piece/stone', 'piece/gable'} for u in s['users']):
+                scalars['Masonry'] = 1.0
+            # Shrink the coarse sack weave to a fine grain between the modelled sheaves.
+            if name.endswith('Surface_straw_Painted'):
+                scalars['UVScale'] *= 3.6
             vectors = dict(Tint=vv('Tint'), TopTint=vv('TopTint'))
             textures = dict(Surface=tv('Surface'))
         else:

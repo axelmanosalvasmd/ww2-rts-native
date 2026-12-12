@@ -7,14 +7,15 @@ relief-material.js is a MeshLambertMaterial over the painted ground with three i
                foot paint on flat ground
   FRAG_NORMAL  after <normal_fragment_maps>: crater floors (reliefScar > 0.5) shaded almost flat; small paint bumps (High)
   FRAG_FILL    after <emissivemap_fragment>: a terrain bounce on rock walls and ramps, added as emissive
-This material is the same code in three Custom nodes (HLSL transcribed line for line from the GLSL at pin e4e579a), on a
-lit, specular 0, roughness 1 surface (a Lambert, as M_TCGroundLambert). Inputs per vertex, as ATCTerrain uploads the
+Three Custom nodes carry the relief shading from pin e4e579a. On High, an extra pass shades the painted ground
+with grass, gravel and road wear before the relief and fog. Inputs per vertex, as ATCTerrain uploads the
 relief (World/TCTerrain.cpp, TCRelief.h):
   vertex colour   the painted ground's colour (diffuseColor before FRAG_PAINT; until the painted ground lands it is the
                   minimap colour per cell, dimmed by fog)
   UV1             reliefPaint.xy: rock (1 wall band, 0.98 rock model, 0 ground), lip (cliff-lip paint, or a face's top + 2 m)
   UV2             reliefPaint.zw: foot (foot paint, or a face's foot height), damp (wet)
   UV3.x           reliefScar
+  UV3.y           known road neighbourhood (TCTerrain.cpp)
   world position  vReliefPosition, in three's axes and metres: (X, Z, Y) / 100
 Scalar parameter Low (1: RELIEF_LOW, the browser's Low graphics and every World map, client/main.js; 0: High). The
 uReliefStep uniform is CFG.levelHeight, 2.5.
@@ -26,12 +27,13 @@ It writes Content/Relief/M_TCRelief.uasset and Content/Relief/ReliefMaterial.jso
 import hashlib
 import json
 import os
+from pathlib import Path
 
 import unreal
 
 PATH = '/Game/Relief'
 NAME = 'M_TCRelief'
-VERSION = 1
+VERSION = 2
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 eal = unreal.EditorAssetLibrary
@@ -74,6 +76,75 @@ float reliefDamp = clamp(Paint.w, 0.0, 1.0);
 float reliefSlope = smoothstep(0.05, 0.2929, reliefSteep);
 '''
 
+# Keep all high frequency detail in world metres. GroundPaint is the same dynamic
+# texture that the existing material function binds, including its local updates.
+MEADOW = (Path(__file__).resolve().parents[1] / 'terrain' / 'meadow.ush').read_text(encoding='utf-8')
+LANDSCAPE = (Path(__file__).resolve().parents[1] / 'terrain' / 'landscape.ush').read_text(encoding='utf-8')
+VERGE = r'''
+float2 p = WP.xy * 0.01;
+float2 uv = p / max(MapSize.xy, 1.0);
+[branch] if (Low > 0.5)
+{
+	[branch] if (Place < 0.5) return Base;
+	float4 plan = Plan.SampleLevel(PlanSampler, uv, 0);
+	float3 c = Base;
+	if (Place < 1.5)
+	{
+		c = lerp(c,float3(0.30,0.20,0.068),0.55*plan.r);
+		c = lerp(c,float3(0.16,0.09,0.038),0.65*plan.g);
+		c *= lerp(1.0,float3(0.91,1.16,0.98),plan.b);
+	}
+	else
+	{
+		c = lerp(c,lerp(float3(0.097,0.134,0.064),float3(0.18,0.119,0.047),plan.g),0.52*plan.r);
+		c *= lerp(1.0,float3(0.77,1.06,1.38),plan.b);
+	}
+	c = lerp(c,float3(0.26,0.221,0.186),0.55*plan.a);
+	return lerp(Base,c,(1.0-saturate(Mark.x))*(1.0-saturate(Rock)));
+}
+uint sx, sy;
+Canvas.GetDimensions(sx, sy);
+float grainMip = max(0.0, log2(1.85 * sx / max(1.0, MapSize.x)));
+float3 area = Canvas.SampleLevel(CanvasSampler, uv, grainMip).rgb;
+float peak = max(0.001, max(area.r, area.g));
+float grass = smoothstep(0.28, 0.64, (area.g - area.b) / peak);
+float cover = (1.0 - saturate(Mark.x)) * (1.0 - saturate(Rock));
+float extent = max(length(ddx(p)), length(ddy(p)));
+
+''' + MEADOW + r'''
+// Retain the painter's dark details, including the irregular outline of excavations.
+float preserve = smoothstep(0.35, 0.74, Base.g / max(0.001, area.g));
+float3 color = lerp(Base * (1.0 + 0.66*gravel), sward, (0.86 + 0.13*border) * grass * lerp(preserve, 1.0, border));
+
+// Quadratic B-spline over known road cells, continuous across chunk edges.
+// A lane spans several grid cells. Follow its two shoulders as a single road.
+[branch] if (Mark.y > 0.5)
+{
+	int map = (int)round(Mark.y);
+	float2 t = frac(0.5*p);
+	float2 a = 0.5*(1.0-t)*(1.0-t);
+	float2 c = 0.5*t*t;
+	float2 b = 1.0-a-c;
+	float3 k = float3(a.x,b.x,c.x);
+	float3 rows = float3(dot(k, float3(map & 1, (map >> 1) & 1, (map >> 2) & 1)),
+	                     dot(k, float3((map >> 3) & 1, (map >> 4) & 1, (map >> 5) & 1)),
+	                     dot(k, float3((map >> 6) & 1, (map >> 7) & 1, (map >> 8) & 1)));
+	float w = dot(rows,float3(a.y,b.y,c.y));
+	// Break up the verge with clumps from the meadow. Favour broad patches of
+	// pressed earth over a narrow contour that would echo every grid turn.
+	float wear = clamp(0.31*bend.x + 0.103*gravel + 0.13*moss, -0.13, 0.13);
+	float tread = 1.0 - smoothstep(0.02, 0.194, abs(w - 0.73 - 0.62*wear));
+	float edge = smoothstep(0.25,0.74,w + wear);
+	float verge = smoothstep(0.14,0.39,w) * (1.0 - smoothstep(0.39,0.6,w + wear));
+	float dry = smoothstep(0.21,0.84,meadow + 0.22*gravel);
+	float3 dust = lerp(Base, grain * float3(0.98,0.89,0.79), 0.48 + dry*0.16);
+	dust *= (1.05 + 0.16*dry - 0.21*(1.0 - dry)*tread*(1.0 - smoothstep(0.05,0.27,extent)));
+	color = lerp(color, dust, edge*0.92) * (1.0 - 0.14*verge);
+}
+''' + LANDSCAPE + r'''
+return lerp(Base, color, cover);
+'''
+
 # FRAG_PAINT (returns diffuseColor.rgb)
 PAINT = HELPERS + r'''
 float3 diffuseColor = Base;
@@ -89,7 +160,7 @@ if (Low < 0.5)
 	float reliefMeadow = 0.65 * R.Noise2(Pos.xz * 0.021 + 17.3) + 0.35 * R.Noise2(Pos.xz * 0.075 - 4.1);
 	reliefMeadow = smoothstep(0.2, 0.8, reliefMeadow);
 	float3 reliefLush = float3(0.74, 0.9, 0.62), reliefParched = float3(1.14, 1.04, 0.8);
-	diffuseColor *= lerp(float3(1.0, 1.0, 1.0), lerp(reliefLush, reliefParched, reliefMeadow), reliefGrass);
+	diffuseColor *= lerp(float3(1.0, 1.0, 1.0), lerp(reliefLush, reliefParched, reliefMeadow), reliefGrass * smoothstep(0.0,6.0,min(min(Pos.x,Pos.z),min(MapSize.x-Pos.x,MapSize.y-Pos.z))));
 }
 float reliefScarGate = 1.0 - clamp(Scar, 0.0, 1.0);
 float reliefEarth = reliefSlope * 0.42 * reliefScarGate;
@@ -221,10 +292,31 @@ def main():
     # without that function the vertex colour stands in, as before
     ground = eal.load_asset('/Game/Terrain/Materials/MF_TCGroundPaint')
     call = None
+    size = expr(mat, unreal.MaterialExpressionVectorParameter, -1950, -1100, parameter_name='GroundMapSize',
+                default_value=unreal.LinearColor(1, 1, 0, 1))
     if ground:
         call = expr(mat, unreal.MaterialExpressionMaterialFunctionCall, -1500, -300)
         call.set_material_function(ground)
-    paint = custom(mat, PAINT, [('Base', call, 'Paint') if call else ('Base', vc, '')] + common, T.CMOT_FLOAT3, -700, -200, 'TCReliefPaint')
+        def ground_texture(name, y, parameter=None):
+            texture = eal.load_asset('/Game/Terrain/Textures/T_TCGround' + name)
+            if not texture:
+                raise RuntimeError('Run terrain/import-ground.py before generating relief')
+            if parameter:
+                return expr(mat, unreal.MaterialExpressionTextureObjectParameter, -1950, y,
+                            texture=texture, parameter_name=parameter)
+            return expr(mat, unreal.MaterialExpressionTextureObject, -1950, y, texture=texture)
+
+        rock = expr(mat, unreal.MaterialExpressionComponentMask, -1350, -800, r=True, g=False, b=False, a=False)
+        mel.connect_material_expressions(uv1, '', rock, '')
+        place = expr(mat, unreal.MaterialExpressionScalarParameter, -1950, -1300, parameter_name='LandscapeId', default_value=0.0)
+        base = custom(mat, VERGE, [('Plan', ground_texture('PaintDefault', -1500, 'LandscapePlan'), ''), ('Place', place, ''),
+                      ('Base', call, 'Paint'), ('Canvas', ground_texture('PaintDefault', -900, 'GroundPaint'), ''),
+                      ('Sward', ground_texture('_grass', -700), ''), ('Gravel', ground_texture('_road', -500), ''),
+                      ('WP', wp, ''), ('MapSize', size, ''), ('Rock', rock, ''), ('Mark', uv3, ''), ('Low', low, '')],
+                      T.CMOT_FLOAT3, -1040, -650, 'TCGroundDetail')
+    else:
+        base = vc
+    paint = custom(mat, PAINT, [('Base', base, ''), ('MapSize', size, '')] + common, T.CMOT_FLOAT3, -700, -200, 'TCReliefPaint')
     fill = custom(mat, FILL, common, T.CMOT_FLOAT1, -700, 100, 'TCReliefFill')
     normal = custom(mat, NORMAL, common, T.CMOT_FLOAT3, -700, 300, 'TCReliefNormal')
     emissive = expr(mat, unreal.MaterialExpressionMultiply, -400, 50)
@@ -253,7 +345,7 @@ def main():
     sha = lambda b: hashlib.sha256(b).hexdigest()
     prov = {'asset': path, 'version': VERSION, 'reference': 'e4e579a838aabae3b1d9dadbc17a0a87147bc52d',
             'source': 'client/relief-material.js', 'sourceSha256': sha(open(ref, 'rb').read()) if os.path.exists(ref) else None,
-            'hlslSha256': sha((PAINT + FILL + NORMAL).encode()), 'tool': 'unreal/Tools/relief/make-relief-material.py'}
+            'hlslSha256': sha((VERGE + PAINT + FILL + NORMAL).encode()), 'tool': 'unreal/Tools/relief/make-relief-material.py'}
     out = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()), 'Relief', 'ReliefMaterial.json')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w') as f:

@@ -1,0 +1,22 @@
+// Two unequal, rotated swatches avoid repeating the pale spot on the
+// original three-by-three tile. Use the same projection and base tint on both sides of the map edge.
+float2 q = float2(0.84*p.x - 0.54*p.y, 0.54*p.x + 0.84*p.y);
+float2 r = float2(0.93*p.x + 0.37*p.y, 0.93*p.y - 0.37*p.x);
+float3 tuft = Sward.Sample(SwardSampler, q*0.144).rgb;
+float3 grain = Gravel.Sample(GravelSampler, r*0.236).rgb;
+float3 pasture = Sward.Sample(SwardSampler, r*0.0197 + 0.453).rgb;
+float2 bend = float2(pasture.g - 0.144, pasture.r - 0.156);
+float3 clover = Sward.Sample(SwardSampler, r*0.058 + 0.62*bend).rgb;
+float moss = clamp((tuft.g - 0.144)*2.1 + (clover.g - 0.144)*2.5, -0.42, 0.48);
+float gravel = clamp((grain.g - 0.263)*1.65, -0.43, 0.45);
+float meadow = saturate(0.43 + 3.3*(pasture.r - 0.156) + 1.53*(clover.r - 0.156));
+float3 dye = lerp(float3(0.73,0.93,0.87), float3(1.19,1.15,0.81), meadow);
+// Uneven moisture across a field, with a softer transition than the tufts.
+// Reuse the low-frequency sample from the domain warp.
+float shade = lerp(0.78, 1.21, smoothstep(0.084, 0.219, pasture.g));
+// In the last few metres, move grass gradually to the mean of the
+// tinted tile. Beyond the edge the apron has the tile but no paint canvas.
+float2 inwards = min(p, MapSize.xy - p);
+float border = 1.0 - smoothstep(0.0, 5.0, min(inwards.x, inwards.y));
+float3 ground = lerp(area, float3(0.151,0.149,0.062), grass * border);
+float3 sward = ground * dye * shade * (1.0 + 0.66*moss + 0.19*gravel);

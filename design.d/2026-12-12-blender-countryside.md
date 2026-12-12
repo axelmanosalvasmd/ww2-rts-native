@@ -1,0 +1,7 @@
+## Blender sources and countryside rendering
+
+Use the exported catalogue as the assembly contract. Blender scripts replace selected surfaces, keep moving nodes local to their pivots and write an editable scene and a complete glTF library. Unchanged entries pass through. Reuse catalogue materials, vertex colour and existing regional instance batches so an extra board, canvas rib or branch needs no actor. A second authored mesh simplifies small parts at distance. Keep animation UVs on both levels and recheck the saved Unreal assets in a new process.
+
+Across the 98 replacements the two levels contain 329,022 and 83,348 triangles respectively. For the 68 team-marked replacements, a 96 by 96 overhead ray grid checks that the topmost team material covers at least a tenth of the visible model at both levels. This measures paint coverage only. Crowd shading uses the existing owner colour on the instance and a sleeve mask in the rest pose so marks follow the figure through its animation.
+
+Ground details read the real road neighbourhood, with one additional bilinear texel per cell for the two authored landscapes. Check both map identity and public objective layout, and leave discovery maps on the generic path. Three Crossroads groups the crops into parcels. Hurtgen Forest uses bands of autumn colour and damp ground at crossings. Thin trees near routes and reuse woodland anchors. These changes belong to the renderer and add no simulation, pathfinding, picking or network state.

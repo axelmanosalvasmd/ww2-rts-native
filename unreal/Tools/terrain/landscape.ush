@@ -1,0 +1,54 @@
+// One filtered texel per two-metre cell from TCMapArt, for the two authored
+// landscapes only. Keep the detail in world metres, including across chunks.
+[branch] if (Place > 0.5)
+{
+	float4 plan = Plan.SampleLevel(PlanSampler, uv, 0);
+	float nearDetail = 1.0 - smoothstep(0.07, 0.29, extent);
+	float tint = saturate(0.47 + 0.39*moss + 0.46*gravel + 0.44*bend.x);
+	if (Place < 1.5)
+	{
+		// Harvest. Adjacent parcels differ in planting direction, soil and
+		// height. The darker edge of each field is uncut grass.
+		float3 fields = smoothstep(0.18, 0.81, plan.rgb + 0.22*moss + 0.10*gravel);
+		float3 rows = float3(0.99*p.x, 1.16*p.y, 0.163*p.y) + 0.73*bend.x + 0.035*moss;
+		float3 ridge = cos(rows * 6.283185) * (0.26 + 0.74*nearDetail);
+		float3 straw = lerp(float3(0.19,0.107,0.032),float3(0.38,0.267,0.085),tint);
+		float3 tilled = lerp(float3(0.093,0.052,0.026),float3(0.218,0.157,0.064),tint);
+		float3 green = lerp(float3(0.096,0.114,0.038),float3(0.194,0.232,0.063),tint);
+		float harvest = 0.87 + 0.16*shade + 0.27*gravel + 0.29*moss;
+		color = lerp(color, straw * (harvest+0.105*ridge.x),0.94*fields.r);
+		color = lerp(color, tilled * (harvest+0.13*ridge.y),0.975*fields.g);
+		color = lerp(color, green * (harvest+0.092*ridge.z),0.84*fields.b);
+		color *= 1.0 - 0.11 * sin(3.141593 * max(fields.r, max(fields.g, fields.b)));
+	}
+	else
+	{
+		// The river floor has cooler, brighter moss. Pine duff and beech litter
+		// pick up the crown colours on the two ridges, clearings stay open.
+		float canopy = smoothstep(0.06, 0.93, plan.r + 0.34*moss + 0.11*gravel);
+		float3 pine = lerp(float3(0.061,0.090,0.052),float3(0.163,0.162,0.07),tint);
+		float3 litter = lerp(float3(0.109,0.069,0.028),float3(0.248,0.150,0.062),tint);
+		float3 bank = lerp(float3(0.052,0.099,0.073),float3(0.17,0.21,0.119),tint);
+		color *= lerp(1.0,float3(0.82,1.0,1.12),grass * (1.0-border));
+		color = lerp(color, lerp(pine,litter,plan.g) * (0.58 + 0.4*shade + 0.52*moss),0.76*canopy);
+		color = lerp(color, bank,0.76*smoothstep(0.06,0.89,plan.b+0.21*moss));
+	}
+	// Worn setts in staggered courses, with narrow joints that fade as they
+	// drop below a pixel. Leave breaks at the edges where grass takes over.
+	[branch] if (plan.a > 0.0)
+	{
+		float2 axis = float2(0.94*p.x - 0.342*p.y, 0.342*p.x + 0.94*p.y);
+		float2 stones = axis * float2(1.69,2.73) + bend*0.29;
+		stones.x += 0.5 * floor(stones.y);
+		float2 d = abs(frac(stones)-0.5);
+		float inset = 1.0 - smoothstep(0.34,0.48,max(d.x,d.y));
+		float3 block = frac(floor(stones).xyx * float3(0.1031,0.11369,0.13787));
+		block += dot(block, block.yzx + 19.19);
+		float grainValue = frac((block.x+block.y)*block.z);
+		float3 limestone = lerp(float3(0.188,0.165,0.144),float3(0.312,0.286,0.232),tint);
+		limestone *= 1.0 + nearDetail*(0.29*(inset-0.71) + 0.28*(grainValue-0.5));
+		float laid = smoothstep(0.11,0.85,plan.a + 0.39*gravel + 0.28*moss);
+		limestone *= (0.96 + 0.18*gravel + 0.12*moss) * (1.0 - 0.18*sin(3.141593 * laid));
+		color = lerp(color, limestone,0.79*laid);
+	}
+}

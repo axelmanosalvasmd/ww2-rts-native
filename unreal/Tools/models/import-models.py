@@ -513,6 +513,7 @@ def _reference_export_models(manifest, base):
             look = f.get('look') or {}
             out.append(dict(key='|'.join([typ, str(faction)] + variants), type=typ, faction=int(faction), variant='|'.join(variants),
                             category=cat, asset_id=a['id'], file=os.path.join(base, f['file']), sha256=f.get('sha256'),
+                            authored_lod=bool(f.get('lod1')),
                             tint_base=(hex_linear(look['owner']) if 'owner' in look else (0.0, 0.0, 0.0),
                                        hex_linear(look['vehicle']) if 'vehicle' in look else (0.0, 0.0, 0.0)),
                             pivots=a.get('pivots', []), fx_tip=(a.get('extras') or {}).get('fxTip')))
@@ -1713,6 +1714,23 @@ class UE(object):
         sm = self.eal.load_asset('%s/%s' % (dest, part['asset']))
         if not isinstance(sm, unreal.StaticMesh):
             raise RuntimeError('import of %s did not produce %s/%s (%r)' % (part['glb'], dest, part['asset'], result))
+        if model.get('authored_lod') and len(part['slots']) == 1:
+            # UE 5.8 can keep old section overrides on reimport. An authored
+            # single-section replacement has exactly one possible binding.
+            # Keep the object, its references and the imported slot metadata.
+            slots = list(sm.get_editor_property('static_materials'))
+            names = [str(s.get_editor_property('material_slot_name')) for s in slots]
+            if names != part['slots']:
+                wanted, = part['slots']
+                if sm.get_num_sections(0) != 1 or wanted not in names:
+                    raise RuntimeError('%s: expected %s, got %s' % (part['asset'], wanted, names))
+                editor = (unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+                          or unreal.get_default_object(unreal.StaticMeshEditorSubsystem))
+                editor.set_lod_material_slot(sm, 0, 0, 0)
+                sm.set_editor_property('static_materials', [slots[names.index(wanted)]])
+                if editor.get_lod_material_slot(sm, 0, 0) != 0:
+                    raise RuntimeError('could not reset the single section on ' + part['asset'])
+                log('%s: reset reimported slots %s to %s' % (part['asset'], names, wanted))
         if model['type'] in BREACH_TYPES:
             sm.set_editor_property('allow_cpu_access', True)
         return sm
@@ -1740,6 +1758,9 @@ class UE(object):
             sock.set_editor_property('relative_scale', unreal.Vector(*s['scale']))
             sm.add_socket(sock)
             names.append(s['name'])
+        # The normalized GLB lives in a temporary build directory. Rebuild
+        # from the manifest and keep its hash in ImportProvenance.json.
+        sm.set_editor_property('asset_import_data', unreal.AssetImportData(outer=sm))
         self.save(sm)
         return mats, faded, names
 
@@ -1864,6 +1885,8 @@ def verify_unreal(args):
     report['failures'] = failures
     write_json(args.verify, report)
     log('verify: %d meshes, %s' % (len(report['meshes']), 'ok' if not failures else 'FAILED (%d): %r' % (len(failures), failures[:10])))
+    if failures:
+        raise RuntimeError('model verification failed, see ' + args.verify)
 
 
 DEFAULT_RENDER = 'rifle|1,medium|0,armoredcar|0,tiger|1,destroyer|2,at|2,fighter|3,barracks|0,flakpos|1,kaiju|0,foliage/broadleaf|-1'

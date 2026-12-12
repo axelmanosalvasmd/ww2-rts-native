@@ -1,0 +1,29 @@
+// Models load by object path at runtime, so a successful cook can still leave
+// holes in a faction. Compare the catalogues used for this build with its UFS list.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const [dir, manifest] = process.argv.slice(2);
+const read = name => JSON.parse(readFileSync(join(dir, name), 'utf8'));
+const { models } = read('ModelCatalog.json');
+const { meshes } = read('Motion/WheelTracks.json');
+const cooked = new Set(readFileSync(manifest, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map(line => line.split('\t', 1)[0]));
+const parts = models.flatMap(model => model.parts);
+const originals = new Set(parts.map(part => part.mesh));
+const animated = Object.values(meshes);
+if (!originals.size || !animated.length) throw new Error('Empty model or animation catalogue');
+for (const source of Object.keys(meshes)) {
+  if (!originals.has(source)) throw new Error('Animation has no catalogue mesh: ' + source);
+}
+
+const required = new Set();
+for (const part of [...parts, ...animated]) {
+  for (const ref of [part.mesh, ...part.materials, ...(part.faded_materials ?? [])]) {
+    if (!ref.startsWith('/Game/')) throw new Error('Expected a project asset: ' + ref);
+    const name = ref.slice('/Game/'.length).split('.', 1)[0];
+    required.add('ThreeCrossroads/Content/' + name + '.uasset');
+  }
+}
+const missing = [...required].filter(path => !cooked.has(path));
+if (missing.length) throw new Error('Missing cooked model assets\n' + missing.join('\n'));
+console.log('Verified', originals.size, 'catalogue meshes and', animated.length, 'animated copies with their materials');

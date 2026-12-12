@@ -18,6 +18,7 @@
 #   TC_PACKAGE_STAGE         UAT stage folder (default <work>/staged)
 #   TC_PACKAGE_CLEAN=1       empty the work folder's project copy first (a build from nothing)
 #   TC_PACKAGE_JOBS          compile processes at once (default: half the logical cores, at most 8)
+#                            set to 1 to cook shaders serially as well
 #   TC_PACKAGE_NO_UBA=1      run compilers without build acceleration for this package only
 #   TC_PACKAGE_MIN_FREE_GB   free space needed in the work and output folders (default 30)
 #   TC_PACKAGE_DEBUGINFO=1   compile and keep the separate debug files (.debug, .sym; large)
@@ -161,8 +162,15 @@ uat() {
 		-clientconfig=Development -build -cook -stage -pak -iostore -compressed -package -archive
 		-stagingdirectory="${TC_PACKAGE_STAGE:-$WORK/staged}" -archivedirectory="$archive" "${debug[@]}"
 		-unattended -utf8output -nop4 -ubtargs="$ubt")
+	# MaxParallelActions only limits the C++ build. A serial build should also
+	# avoid launching a separate shader compiler for each available core.
+	local shaders="default shader concurrency"
+	if (( JOBS == 1 )); then
+		cmd+=("-AdditionalCookerOptions=-CoreLimit=2 -NoShaderWorker")
+		shaders="serial shader compilation"
+	fi
 	printf '%q ' "${cmd[@]}" >"$logs/uat-command.txt"; echo >>"$logs/uat-command.txt"
-	say "RunUAT BuildCookRun (log $logs/uat.log, $JOBS compile processes; shader compiling keeps the engine's default of half the cores free)"
+	say "RunUAT BuildCookRun (log $logs/uat.log, compile limit $JOBS, $shaders)"
 	set +e
 	"${cmd[@]}" >"$logs/uat.log" 2>&1
 	local rc=$?
@@ -170,6 +178,10 @@ uat() {
 	if (( rc != 0 )); then
 		grep -E 'error|Error|ERROR' "$logs/uat.log" | grep -v 'Warning' | tail -n 25 >&2 || true
 		die "BuildCookRun failed (exit $rc): $logs/uat.log, engine logs in $logs/uat"
+	fi
+	# Unreal can exit successfully after replacing a broken material with the default one.
+	if grep -iF 'Failed to compile Material' "$logs/uat.log" >&2; then
+		die "material compilation failed, see $logs/uat.log"
 	fi
 	say "BuildCookRun succeeded"
 }
@@ -361,6 +373,7 @@ build() {
 	} >"$next/BUILD-INFO.txt"
 	(cd "$next" && find . -type f -not -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >SHA256SUMS)
 	verify "$next"
+	"$next/World/node" "$HERE/models/check-cooked.mjs" "$MIRROR/Content/Models" "$next/Manifest_UFSFiles_Linux.txt"
 	# replace the old package only now, so a failed build never leaves a half package at $OUT
 	if [[ -e "$OUT" ]]; then rm -rf "$OUT.old"; mv "$OUT" "$OUT.old"; fi
 	mv "$next" "$OUT"

@@ -384,33 +384,68 @@ bool FTCWorldObjectsViewTest::RunTest(const FString& Parameters)
 	FScratchWorld Scratch(TEXT("TCWorldObjectsTest"));
 	ATCTerrain* Terrain = Scratch.World->SpawnActor<ATCTerrain>(ATCTerrain::StaticClass(), FTransform::Identity);
 	if (!TestNotNull(TEXT("terrain"), Terrain)) return false;
-	auto Start = [&](FTCMatchState& State, FTCWorldObjects& Objects, const TArray<TSharedPtr<FJsonValue>>& Cells)
+	auto Start = [&](FTCMatchState& State, FTCWorldObjects& Objects, const TArray<TSharedPtr<FJsonValue>>& Cells, bool bCustom = false)
 	{
 		const TSharedRef<FJsonObject> M = StartOf(Case, Cells);
+		if (bCustom) M->GetObjectField(TEXT("map"))->SetStringField(TEXT("name"), TEXT("Custom map"));
 		TestTrue(TEXT("match state takes the start"), State.ApplyStart(*M));
 		Terrain->ResetFrom(State);
 		for (int32 I = 0; I < 64 && Terrain->ChunksQueued(); I++) Terrain->Flush(State);
 		TestTrue(TEXT("world objects take the start"), Objects.ApplyStart(*M, State));
 		Objects.Update(*Terrain, nullptr);
 	};
+	// Renaming this layout opts out of the authored farms. Keep the reference counts for that path.
+	TArray<TSharedPtr<FJsonValue>> Nodes;
+	for (const TSharedPtr<FJsonValue>& N : Case.GetObjectField(TEXT("input"))->GetArrayField(TEXT("nodes")))
+		Nodes.Add(MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{ N->AsArray()[0], N->AsArray()[1], MakeShared<FJsonValueNumber>(2), MakeShared<FJsonValueNumber>(0) }));
+	auto SetNodes = [&](FTCWorldObjects& Scene)
+	{
+		TSharedRef<FJsonObject> Snap = MakeShared<FJsonObject>();
+		Snap->SetArrayField(TEXT("nodes"), Nodes);
+		Scene.ApplySnapshot(*Snap);
+		Scene.Update(*Terrain, nullptr);
+	};
+	{
+		FTCMatchState CustomState;
+		FTCWorldObjects Custom;
+		Start(CustomState, Custom, {}, true);
+		TestEqual(TEXT("custom map scenery candidates"), Custom.CandidateCount(), Case.GetObjectField(TEXT("props"))->GetArrayField(TEXT("candidates")).Num());
+		SetNodes(Custom);
+		TestEqual(TEXT("custom map props shown as the reference shows them"), Custom.PropsShown(), WantShown);
+	}
+
 	FTCMatchState State;
 	FTCWorldObjects Objects;
 	Start(State, Objects, {});
-	// the counts do not depend on the ground: the same as the reference's on this map (heights only move pieces up)
 	TestEqual(TEXT("pieces as the reference builds them"), Objects.ShapeCount(), WantPieces);
 	TestEqual(TEXT("pickable pieces"), Objects.PickableCount(), WantPicks);
-	TestEqual(TEXT("scenery candidates"), Objects.CandidateCount(), Case.GetObjectField(TEXT("props"))->GetArrayField(TEXT("candidates")).Num());
-	// the oracle's supply nodes, as a snapshot sends them: the props on them go
+	SetNodes(Objects);
+
+	// The native orchard must yield to a supply node and return when the node moves away.
+	auto OrchardCells = [&]()
 	{
-		TArray<TSharedPtr<FJsonValue>> Nodes;
-		for (const TSharedPtr<FJsonValue>& N : Case.GetObjectField(TEXT("input"))->GetArrayField(TEXT("nodes")))
-			Nodes.Add(MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{ N->AsArray()[0], N->AsArray()[1], MakeShared<FJsonValueNumber>(2), MakeShared<FJsonValueNumber>(0) }));
-		TSharedRef<FJsonObject> Snap = MakeShared<FJsonObject>();
-		Snap->SetArrayField(TEXT("nodes"), Nodes);
-		Objects.ApplySnapshot(*Snap);
-		Objects.Update(*Terrain, nullptr);
+		TSet<int32> Cells;
+		for (int32 K = 0; K < Objects.ChunkCount(); ++K)
+			Objects.ForEachProp(K, [&](const TCScatterCore::FCandidate& C, const TCScatterCore::FPlaced&)
+			{
+				if (C.bOrchard && C.Cx >= 3 && C.Cx <= 15 && C.Cy >= 4 && C.Cy <= 18)
+					Cells.Add(C.Cy * Objects.MapW() + C.Cx);
+			});
+		return Cells;
+	};
+	const TSet<int32> Trees = OrchardCells();
+	if (TestTrue(TEXT("west orchard is planted"), Trees.Num() > 1))
+	{
+		const int32 Cell = *Trees.CreateConstIterator();
+		const double X = (Cell % Objects.MapW() + 0.5) * TCScatterCore::CellMetres;
+		const double Z = (Cell / Objects.MapW() + 0.5) * TCScatterCore::CellMetres;
+		Nodes.Add(MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{ MakeShared<FJsonValueNumber>(X), MakeShared<FJsonValueNumber>(Z) }));
+		SetNodes(Objects);
+		TestFalse(TEXT("supply point clears the tree"), OrchardCells().Contains(Cell));
+		Nodes.Pop();
+		SetNodes(Objects);
+		TestTrue(TEXT("tree returns after the point moves"), OrchardCells().Contains(Cell));
 	}
-	TestEqual(TEXT("props shown as the reference shows them"), Objects.PropsShown(), WantShown);
 
 	// the house pick: a ray straight down onto a standing house's middle finds a house cell (before any is shot: a house with a fallen cell is a ruin, which houseAt cannot pick)
 	int32 HouseCell = -1;

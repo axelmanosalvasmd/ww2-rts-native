@@ -2524,6 +2524,42 @@
    "mesh": "/Game/Models/Motion/Tracks/SM_flaktrack_2_hull_Tracks.SM_flaktrack_2_hull_Tracks",
    "wheel_vertices": 8824
   },
+  "/Game/Models/Meshes/lorry/SM_lorry_0_hull.SM_lorry_0_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_lorry_0_hull_Tracks.SM_lorry_0_hull_Tracks",
+   "wheel_vertices": 7800
+  },
+  "/Game/Models/Meshes/lorry/SM_lorry_1_hull.SM_lorry_1_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_lorry_1_hull_Tracks.SM_lorry_1_hull_Tracks",
+   "wheel_vertices": 5200
+  },
+  "/Game/Models/Meshes/lorry/SM_lorry_2_hull.SM_lorry_2_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_lorry_2_hull_Tracks.SM_lorry_2_hull_Tracks",
+   "wheel_vertices": 7800
+  },
+  "/Game/Models/Meshes/lorry/SM_lorry_3_hull.SM_lorry_3_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_lorry_3_hull_Tracks.SM_lorry_3_hull_Tracks",
+   "wheel_vertices": 5200
+  },
   "/Game/Models/Meshes/medium/SM_medium_0_hull.SM_medium_0_hull": {
    "link_vertices": 4060,
    "loops": [
@@ -2703,6 +2739,78 @@
    ],
    "mesh": "/Game/Models/Motion/Tracks/SM_tiger_0_hull_Tracks.SM_tiger_0_hull_Tracks",
    "wheel_vertices": 23772
+  },
+  "/Game/Models/Meshes/train/SM_train_0_hull.SM_train_0_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_train_0_hull_Tracks.SM_train_0_hull_Tracks",
+   "wheel_vertices": 4572
+  },
+  "/Game/Models/Meshes/train/SM_train_1_hull.SM_train_1_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_train_1_hull_Tracks.SM_train_1_hull_Tracks",
+   "wheel_vertices": 4572
+  },
+  "/Game/Models/Meshes/train/SM_train_2_hull.SM_train_2_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_train_2_hull_Tracks.SM_train_2_hull_Tracks",
+   "wheel_vertices": 4572
+  },
+  "/Game/Models/Meshes/train/SM_train_3_hull.SM_train_3_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_train_3_hull_Tracks.SM_train_3_hull_Tracks",
+   "wheel_vertices": 4572
+  },
+  "/Game/Models/Meshes/truck/SM_truck_0_hull.SM_truck_0_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_truck_0_hull_Tracks.SM_truck_0_hull_Tracks",
+   "wheel_vertices": 7800
+  },
+  "/Game/Models/Meshes/truck/SM_truck_1_hull.SM_truck_1_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_truck_1_hull_Tracks.SM_truck_1_hull_Tracks",
+   "wheel_vertices": 5200
+  },
+  "/Game/Models/Meshes/truck/SM_truck_2_hull.SM_truck_2_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_truck_2_hull_Tracks.SM_truck_2_hull_Tracks",
+   "wheel_vertices": 7800
+  },
+  "/Game/Models/Meshes/truck/SM_truck_3_hull.SM_truck_3_hull": {
+   "link_vertices": 0,
+   "loops": [],
+   "materials": [
+    "/Game/Models/Motion/MI_TCModelTracks_VEHICLE_PAINT.MI_TCModelTracks_VEHICLE_PAINT"
+   ],
+   "mesh": "/Game/Models/Motion/Tracks/SM_truck_3_hull_Tracks.SM_truck_3_hull_Tracks",
+   "wheel_vertices": 5200
   }
  },
  "reference_commit": "e4e579a838aabae3b1d9dadbc17a0a87147bc52d",

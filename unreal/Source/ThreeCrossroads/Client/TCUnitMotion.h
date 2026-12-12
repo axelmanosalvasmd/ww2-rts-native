@@ -187,7 +187,7 @@ struct THREECROSSROADS_API FTCSoldierDraw
 	int32 Slot = 0;                // his place in the squad: picks his kit (UTCInfantryRigLibrary::SoldierKit)
 	FTransform Man;                // where he stands (FTCInfantrySquadAnimation::ManTransform), scale included
 	FTCInfantryBlend Blend;        // his keyframe weights and pose node (FTCInfantrySquadAnimation::Men)
-	FLinearColor Owner = FLinearColor::White; // the owner's seat color, linear (the far figure's arm band)
+	FLinearColor Owner = FLinearColor::White; // the owner's seat color, linear (the tunic shoulder tabs and distant arm band)
 	float Fade = 1.f;              // 1 solid; 0.45 while camouflaged (main.js flags & 256)
 	bool bFar = false;             // the squad's level of detail (FTCInfantrySquadAnimation::IsFar)
 	int32 UnitId = 0;              // with ManIndex: lets the man fall where he stood when the squad loses him
@@ -308,7 +308,7 @@ private:
 	FFarFigure* FarFigure(const FString& FigureType, int32 Faction, int32 Slot);
 	UInstancedStaticMeshComponent* MakeBatch(UStaticMesh* Mesh, int32 Floats, const TArray<UMaterialInterface*>& Materials);
 	void Add(UInstancedStaticMeshComponent* Ism, const FTransform& Xf, const float* Data, int32 Floats, uint64 Key);
-	bool DrawNear(const FString& FigureType, int32 Faction, int32 Slot, const FTransform& Xf, const TArray<float>& Blend12, float Fade, bool bForceFaded, uint64 Key);
+	bool DrawNear(const FString& FigureType, int32 Faction, int32 Slot, const FTransform& Xf, const TArray<float>& Blend12, float Fade, const FLinearColor& Owner, bool bForceFaded, uint64 Key);
 	bool DrawFar(const FString& FigureType, int32 Faction, int32 Slot, const FTransform& Xf, const TArray<float>& Blend12, float Fade, const FLinearColor& Owner, bool bForceFaded, uint64 Key, bool bDeckRider = false);
 	void Fall(const FStood& Man);
 	void DropCorpse(int32 Index);
@@ -349,7 +349,7 @@ namespace TCCrowdData
 		Keys = 0,       // 0-3: the four heaviest keyframes, 4-7: their weights, 8: lean, 9: height scale, 10-11: shift
 		Bone = 12,      // the kit mesh's anchor bone (kit components)
 		Fade = 13,      // the dithered fade (faded components): 1 solid, camouflage 0.45, a corpse's last 1.5 s
-		OwnerR = 14, OwnerG, OwnerB, // the far figure's arm band color, linear
-		NearSolidBody = 12, NearSolidKit = 13, Faded = 14, Far = 17,
+		OwnerR = 14, OwnerG, OwnerB, // the tunic shoulder tabs and distant arm band color, linear
+		NearSolidKit = 13, FadedKit = 14, Body = OwnerB + 1,
 	};
 }

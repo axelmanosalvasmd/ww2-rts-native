@@ -914,16 +914,15 @@ UTCSoldierCrowd::FNearFigure* UTCSoldierCrowd::NearFigure(const FString& FigureT
 			Owned.Add(Mid);
 			return Mid;
 		};
-		const int32 BodyFloats = Faded ? TCCrowdData::Faded : TCCrowdData::NearSolidBody;
 		UMaterialInterface* BodyLook = Look(BodyMaterial, BodyFaded);
 		TArray<UMaterialInterface*> BodyMats;
 		BodyMats.Init(BodyLook, BodyMesh->GetStaticMaterials().Num());
-		Made.Body[Faded] = MakeBatch(BodyMesh, BodyFloats, BodyMats);
+		Made.Body[Faded] = MakeBatch(BodyMesh, TCCrowdData::Body, BodyMats);
 		if (CrownMesh)
 		{
 			TArray<UMaterialInterface*> CrownMats;
 			CrownMats.Init(BodyLook, CrownMesh->GetStaticMaterials().Num());
-			Made.Crown[Faded] = MakeBatch(CrownMesh, BodyFloats, CrownMats);
+			Made.Crown[Faded] = MakeBatch(CrownMesh, TCCrowdData::Body, CrownMats);
 		}
 		for (const FKitAttachment& A : Kit->Attachments)
 		{
@@ -944,7 +943,7 @@ UTCSoldierCrowd::FNearFigure* UTCSoldierCrowd::NearFigure(const FString& FigureT
 					}
 					Mats.Add(Base ? Look(Base, KitFaded) : nullptr);
 				}
-			Made.Kit[Faded].Add({ MakeBatch(Mesh, Faded ? TCCrowdData::Faded : TCCrowdData::NearSolidKit, Mats), static_cast<float>(Bone) });
+			Made.Kit[Faded].Add({ MakeBatch(Mesh, Faded ? TCCrowdData::FadedKit : TCCrowdData::NearSolidKit, Mats), static_cast<float>(Bone) });
 		}
 	}
 	Made.bValid = true;
@@ -1050,7 +1049,7 @@ UTCSoldierCrowd::FFarFigure* UTCSoldierCrowd::FarFigure(const FString& FigureTyp
 		UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Faded ? FarFaded.Get() : FarSolid.Get(), this);
 		Mid->SetTextureParameterValue(TEXT("Keyframes"), Keys);
 		Owned.Add(Mid);
-		Made.Draw[Faded] = MakeBatch(Mesh, TCCrowdData::Far, { Mid });
+		Made.Draw[Faded] = MakeBatch(Mesh, TCCrowdData::Body, { Mid });
 	}
 	Made.bValid = true;
 	return &Made;
@@ -1066,23 +1065,23 @@ void UTCSoldierCrowd::Add(UInstancedStaticMeshComponent* Ism, const FTransform& 
 	B.Data.Append(Data, Floats);
 }
 
-bool UTCSoldierCrowd::DrawNear(const FString& FigureType, int32 Faction, int32 Slot, const FTransform& Xf, const TArray<float>& Blend12, float Fade, bool bForceFaded, uint64 Key)
+bool UTCSoldierCrowd::DrawNear(const FString& FigureType, int32 Faction, int32 Slot, const FTransform& Xf, const TArray<float>& Blend12, float Fade, const FLinearColor& Owner, bool bForceFaded, uint64 Key)
 {
 	FNearFigure* F = NearFigure(FigureType, Faction, Slot);
 	if (!F) return false;
 	const bool bFaded = (bForceFaded || Fade < 1.f) && F->Body[1];
 	const int32 L = bFaded ? 1 : 0;
-	float D[TCCrowdData::Faded];
+	float D[TCCrowdData::Body];
 	FMemory::Memcpy(D, Blend12.GetData(), 12 * sizeof(float));
 	D[TCCrowdData::Bone] = 0.f;
 	D[TCCrowdData::Fade] = FMath::Clamp(Fade, 0.f, 1.f);
-	const int32 BodyFloats = bFaded ? TCCrowdData::Faded : TCCrowdData::NearSolidBody;
-	Add(F->Body[L], Xf, D, BodyFloats, Key);
-	if (F->Crown[L]) Add(F->Crown[L], Xf, D, BodyFloats, Key);
+	D[TCCrowdData::OwnerR] = Owner.R; D[TCCrowdData::OwnerG] = Owner.G; D[TCCrowdData::OwnerB] = Owner.B;
+	Add(F->Body[L], Xf, D, TCCrowdData::Body, Key);
+	if (F->Crown[L]) Add(F->Crown[L], Xf, D, TCCrowdData::Body, Key);
 	for (const auto& K : F->Kit[L])
 	{
 		D[TCCrowdData::Bone] = K.Value;
-		Add(K.Key, Xf, D, bFaded ? TCCrowdData::Faded : TCCrowdData::NearSolidKit, Key);
+		Add(K.Key, Xf, D, bFaded ? TCCrowdData::FadedKit : TCCrowdData::NearSolidKit, Key);
 	}
 	if (bFaded) Now.FadedMen++;
 	return true;
@@ -1093,7 +1092,7 @@ bool UTCSoldierCrowd::DrawFar(const FString& FigureType, int32 Faction, int32 Sl
 	FFarFigure* F = FarFigure(FigureType, Faction, Slot);
 	if (!F) return false;
 	const bool bFaded = bForceFaded || Fade < 1.f;
-	float D[TCCrowdData::Far];
+	float D[TCCrowdData::Body];
 	FMemory::Memcpy(D, Blend12.GetData(), 12 * sizeof(float));
 	D[TCCrowdData::Bone] = 0.f;
 	D[TCCrowdData::Fade] = FMath::Clamp(Fade, 0.f, 1.f);
@@ -1104,17 +1103,17 @@ bool UTCSoldierCrowd::DrawFar(const FString& FigureType, int32 Faction, int32 Sl
 		{
 			TArray<UMaterialInterface*> Mats;
 			for (int32 I = 0; I < F->Draw[0]->GetNumMaterials(); I++) Mats.Add(F->Draw[0]->GetMaterial(I));
-			F->Riders = MakeBatch(F->Mesh, TCCrowdData::Far, Mats);
+			F->Riders = MakeBatch(F->Mesh, TCCrowdData::Body, Mats);
 			// setRiders bakes with shadow=true. Ordinary squad men keep shadow=false.
-			F->RiderShadow = MakeBatch(F->Mesh, TCCrowdData::Far, Mats);
+			F->RiderShadow = MakeBatch(F->Mesh, TCCrowdData::Body, Mats);
 			F->RiderShadow->SetLightingChannels(true, false, false);
 			F->RiderShadow->SetCastShadow(true); F->RiderShadow->bCastHiddenShadow = true;
 			F->RiderShadow->SetHiddenInGame(true); F->RiderShadow->SetVisibility(false);
 		}
-		Add(F->Riders, Xf, D, TCCrowdData::Far, Key);
-		Add(F->RiderShadow, Xf, D, TCCrowdData::Far, Key);
+		Add(F->Riders, Xf, D, TCCrowdData::Body, Key);
+		Add(F->RiderShadow, Xf, D, TCCrowdData::Body, Key);
 	}
-	else Add(F->Draw[bFaded ? 1 : 0], Xf, D, TCCrowdData::Far, Key);
+	else Add(F->Draw[bFaded ? 1 : 0], Xf, D, TCCrowdData::Body, Key);
 	if (bFaded) Now.FadedMen++;
 	return true;
 }
@@ -1133,7 +1132,7 @@ bool UTCSoldierCrowd::AddMan(const FTCSoldierDraw& Man)
 	const TArray<float> Blend12 = UTCInfantryRigLibrary::CrowdCustomData(Man.Blend);
 	const uint64 Key = Man.ManIndex >= 0 ? FTCInstanceHistory::ManKey(Man.UnitId, Man.ManIndex) : FTCInstanceHistory::NoKey;
 	const bool bDrawn = Man.bFar ? DrawFar(Man.FigureType, Man.Faction, Man.Slot, Man.Man, Blend12, Man.Fade, Man.Owner, false, Key, Man.bDeckRider)
-		: DrawNear(Man.FigureType, Man.Faction, Man.Slot, Man.Man, Blend12, Man.Fade, false, Key);
+		: DrawNear(Man.FigureType, Man.Faction, Man.Slot, Man.Man, Blend12, Man.Fade, Man.Owner, false, Key);
 	if (bDrawn) (Man.bFar ? Now.FarMen : Now.NearMen)++;
 	else Now.Refused++;
 	if (Man.ManIndex >= 0 && !Man.bDeckRider)
@@ -1328,7 +1327,7 @@ void UTCSoldierCrowd::EndFrame(float Dt, const FVector& Eye, TFunctionRef<double
 		const float Fade = static_cast<float>(BodyFade(B, R));
 		const uint64 Key = FTCInstanceHistory::BodyKey(C.Serial);
 		const bool bDrawn = C.bFar ? DrawFar(C.FigureType, C.Faction, C.Slot, Xf, Blend12, Fade, C.Owner, true, Key)
-			: DrawNear(C.FigureType, C.Faction, C.Slot, Xf, Blend12, Fade, true, Key);
+			: DrawNear(C.FigureType, C.Faction, C.Slot, Xf, Blend12, Fade, C.Owner, true, Key);
 		if (bDrawn) { Now.Corpses++; (C.bFar ? Now.FarCorpses : Now.NearCorpses)++; }
 	}
 	// write every component's instances, with last frame's transforms (round 17: motion vectors)
@@ -1626,7 +1625,7 @@ bool FTCMotionCrowdTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("all gone"), Crowd->NumCorpses(), 0);
 	return true;
 }
-// The tracked hull copies (unreal/Tools/motion/make-wheel-tracks.py): every one loads, keeps the catalog hull's shape,
+// Each wheeled or tracked copy from make-wheel-tracks.py loads, keeps the catalog hull's shape,
 // carries 8 texture channels in its mesh and its render data, and its wheel and link vertices hold what the tool wrote
 // (radius > 0 for wheels, a row of the shared table for links, the travelled link position finite and on its loop).
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTCMotionWheelTracksTest, "ThreeCrossroads.Motion.WheelTracks", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -1635,7 +1634,7 @@ bool FTCMotionWheelTracksTest::RunTest(const FString& Parameters)
 	FTCWheelTracks W;
 	FString Why;
 	if (!TestTrue(FString::Printf(TEXT("WheelTracks.json loads (%s)"), *Why), W.Load(Why))) return false;
-	TestEqual(TEXT("tracked hulls"), W.NumHulls(), 21);
+	TSet<FSoftObjectPath> Hulls, Tracked, Wheeled;
 	TestTrue(TEXT("loops in the table"), W.Paths().Num() > 0 && W.Paths().Num() <= FTCTrackPaths::Rows);
 	const FString Catalog = FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Models/ModelCatalog.json"));
 	FString Text;
@@ -1649,46 +1648,66 @@ bool FTCMotionWheelTracksTest::RunTest(const FString& Parameters)
 			{
 				const FSoftObjectPath CatalogMesh(P->AsObject()->GetStringField(TEXT("mesh")));
 				const FTCWheelTracks::FHull* H = W.Find(CatalogMesh);
+				const FString Type = M->AsObject()->GetStringField(TEXT("type"));
+				const bool bTransportHull = P->AsObject()->GetStringField(TEXT("name")) == TEXT("hull") &&
+					(Type == TEXT("truck") || Type == TEXT("lorry") || Type == TEXT("train"));
+				if (bTransportHull)
+					TestNotNull(FString::Printf(TEXT("%s has an animated copy"), *CatalogMesh.ToString()), H);
 				if (!H) continue;
 				UStaticMesh* Copy = Cast<UStaticMesh>(H->Mesh.TryLoad());
 				UStaticMesh* Original = Cast<UStaticMesh>(CatalogMesh.TryLoad());
 				if (!TestTrue(FString::Printf(TEXT("%s loads"), *H->Mesh.ToString()), Copy && Original)) continue;
-				TestEqual(FString::Printf(TEXT("%s: triangles as the catalog hull"), *H->Mesh.ToString()), Copy->GetNumTriangles(0), Original->GetNumTriangles(0));
 				TestTrue(FString::Printf(TEXT("%s: same bounds"), *H->Mesh.ToString()), Copy->GetBoundingBox().Min.Equals(Original->GetBoundingBox().Min, 0.01) && Copy->GetBoundingBox().Max.Equals(Original->GetBoundingBox().Max, 0.01));
-				if (Copy->GetRenderData() && Copy->GetRenderData()->LODResources.Num())
-					TestEqual(FString::Printf(TEXT("%s: render data texture channels"), *H->Mesh.ToString()), (int32)Copy->GetRenderData()->LODResources[0].GetNumTexCoords(), 8);
-#if WITH_EDITOR
-				if (const FMeshDescription* D = Copy->GetMeshDescription(0))
+				Hulls.Add(CatalogMesh);
+				if (H->Loops.Num()) Tracked.Add(CatalogMesh);
+				if (bTransportHull)
 				{
-					FStaticMeshConstAttributes A(*D);
-					const TVertexInstanceAttributesConstRef<FVector2f> UV = A.GetVertexInstanceUVs();
-					if (!TestEqual(FString::Printf(TEXT("%s: mesh texture channels"), *H->Mesh.ToString()), UV.GetNumChannels(), 8)) continue;
-					const TVertexAttributesConstRef<FVector3f> Pos = A.GetVertexPositions();
-					int32 HW = 0, HL = 0;
-					bool bRows = true, bOnLoop = true;
-					for (const FVertexInstanceID I : D->VertexInstances().GetElementIDs())
-					{
-						if (UV.Get(I, 5).Y > 0) HW++;
-						const FVector2f T0 = UV.Get(I, 6), T1 = UV.Get(I, 7);
-						if (T0.Y < -0.5f) continue;
-						HL++;
-						const int32 Row = FMath::RoundToInt(T0.Y);
-						bRows &= H->Loops.Contains(Row);
-						const FVector3f P3 = Pos[D->GetVertexInstanceVertex(I)];
-						const FVector Three(P3.X / 100.0, P3.Z / 100.0, P3.Y / 100.0);
-						const FVector Moved = W.Paths().TrackVertex(Three, FVector4(T0.X, T0.Y, T1.X, T1.Y), 0.37, 0.25);
-						bOnLoop &= !Moved.ContainsNaN() && FVector::Dist(Moved, Three) < 5.0 && FMath::IsNearlyEqual(Moved.Z, Three.Z, 1e-9);
-					}
-					TestTrue(FString::Printf(TEXT("%s: wheel corners"), *H->Mesh.ToString()), HW > 0);
-					TestTrue(FString::Printf(TEXT("%s: link corners"), *H->Mesh.ToString()), HL > 0);
-					TestTrue(FString::Printf(TEXT("%s: links name their hull's rows"), *H->Mesh.ToString()), bRows);
-					TestTrue(FString::Printf(TEXT("%s: links stay on their side, near their loop"), *H->Mesh.ToString()), bOnLoop);
-					Wheels += HW; Links += HL;
+					Wheeled.Add(CatalogMesh);
+					TestTrue(TEXT("wheeled transports have no track loops"), H->Loops.IsEmpty());
+					if (TestEqual(TEXT("near and distance transport meshes"), Copy->GetNumLODs(), 2))
+						TestTrue(TEXT("transport distance mesh is simpler"), Copy->GetNumTriangles(1) > 0 && Copy->GetNumTriangles(1) < Copy->GetNumTriangles(0));
 				}
+				if (!TestEqual(TEXT("matching animated LOD count"), Copy->GetNumLODs(), Original->GetNumLODs())) continue;
+				for (int32 Lod = 0; Lod < Copy->GetNumLODs(); ++Lod)
+				{
+					TestEqual(FString::Printf(TEXT("%s: triangles as the catalog hull"), *H->Mesh.ToString()), Copy->GetNumTriangles(Lod), Original->GetNumTriangles(Lod));
+					if (Copy->GetRenderData() && Copy->GetRenderData()->LODResources.IsValidIndex(Lod))
+						TestEqual(FString::Printf(TEXT("%s: render data texture channels"), *H->Mesh.ToString()), (int32)Copy->GetRenderData()->LODResources[Lod].GetNumTexCoords(), 8);
+#if WITH_EDITOR
+					if (const FMeshDescription* D = Copy->GetMeshDescription(Lod))
+					{
+						FStaticMeshConstAttributes A(*D);
+						const TVertexInstanceAttributesConstRef<FVector2f> UV = A.GetVertexInstanceUVs();
+						if (!TestEqual(FString::Printf(TEXT("%s: mesh texture channels"), *H->Mesh.ToString()), UV.GetNumChannels(), 8)) continue;
+						const TVertexAttributesConstRef<FVector3f> Pos = A.GetVertexPositions();
+						int32 HW = 0, HL = 0;
+						bool bRows = true, bOnLoop = true;
+						for (const FVertexInstanceID I : D->VertexInstances().GetElementIDs())
+						{
+							if (UV.Get(I, 5).Y > 0) HW++;
+							const FVector2f T0 = UV.Get(I, 6), T1 = UV.Get(I, 7);
+							if (T0.Y < -0.5f) continue;
+							HL++;
+							const int32 Row = FMath::RoundToInt(T0.Y);
+							bRows &= H->Loops.Contains(Row);
+							const FVector3f P3 = Pos[D->GetVertexInstanceVertex(I)];
+							const FVector Three(P3.X / 100.0, P3.Z / 100.0, P3.Y / 100.0);
+							const FVector Moved = W.Paths().TrackVertex(Three, FVector4(T0.X, T0.Y, T1.X, T1.Y), 0.37, 0.25);
+							bOnLoop &= !Moved.ContainsNaN() && FVector::Dist(Moved, Three) < 5.0 && FMath::IsNearlyEqual(Moved.Z, Three.Z, 1e-9);
+						}
+						TestTrue(FString::Printf(TEXT("%s: wheel corners"), *H->Mesh.ToString()), HW > 0);
+						TestEqual(FString::Printf(TEXT("%s: link corners agree with track loops"), *H->Mesh.ToString()), HL > 0, H->Loops.Num() > 0);
+						TestTrue(FString::Printf(TEXT("%s: links name their hull's rows"), *H->Mesh.ToString()), bRows);
+						TestTrue(FString::Printf(TEXT("%s: links stay on their side, near their loop"), *H->Mesh.ToString()), bOnLoop);
+						Wheels += HW; Links += HL;
+					}
 #endif
+				}
 				Checked++;
 			}
-	TestTrue(TEXT("every catalog hull with wheels checked"), Checked >= 21);
+	TestEqual(TEXT("trucks, lorries and trains for four factions animate"), Wheeled.Num(), 12);
+	TestEqual(TEXT("all tracked hulls still animate"), Tracked.Num(), 21);
+	TestEqual(TEXT("every wheel or track copy has a catalog hull"), Hulls.Num(), W.NumHulls());
 	AddInfo(FString::Printf(TEXT("%d catalog parts on %d hull copies, %d loops; %d wheel and %d link vertex instances"), Checked, W.NumHulls(), W.Paths().Num(), Wheels, Links));
 	return true;
 }

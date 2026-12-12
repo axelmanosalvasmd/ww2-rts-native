@@ -1,3 +1,9 @@
+## Portable Blender models (2026-12-12)
+
+The [Blender library](design.d/2026-12-12-blender-countryside.md) replaces 98 entries in the 261-model catalogue. The game loads 102 static meshes and 12 animated copies with a second detail level. Exported geometry across the 98 entries totals 329,022 triangles up close and 83,348 at distance. Keep the ready-to-play Unreal files in Git LFS with the matching catalogue and motion data. Remove workstation paths before publishing, then reopen the saved meshes and check them against the Blender exports. Keep the generators in source control so guests can play without the authoring tools. Before installing a new Linux build, compare the cook manifest with the exact mesh and material paths in both runtime catalogues. A change in lighting parameter IDs requires rebuilding dependent materials, including bridge debris. Reject builds where Unreal reports a material compilation failure even if the cook exits successfully.
+
+The two landscape treatments depend on map identity and objective layout. The existing placement priority for each player's starting town also applies to the new artwork. Simulation, visibility and network rules are unchanged.
+
 ## Three Crossroads desktop multiplayer (2026-12-12)
 
 Private Conquest and World Conquest use a Linux host and two or three human seats in total. Source guests launch the Unreal editor target with `-game -TCGuest`. They connect only after the player accepts an invite. They use the C++ client path without a local simulation, server or Rust archive. Local map previews use validated keys from the pinned map catalogue. The portable content in Git LFS lets each desktop compile from the same source and load the same assets. The generation scripts remain under `unreal/Tools`.

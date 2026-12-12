@@ -399,6 +399,7 @@ namespace TCApronCore
 #include "UObject/StrongObjectPtr.h"
 #include "World/TCWater.h" // FTCCellFog
 #include "World/TCFogFrontier.h"
+#include "Client/TCGraphics.h"
 
 class AActor;
 class UWorld;
@@ -482,6 +483,7 @@ private:
 	TWeakObjectPtr<AActor> Actor;
 	TStrongObjectPtr<UProceduralMeshComponent> Mesh;
 	FTCFogOverlay FogOverlay;
+	FTCGraphicsWatch GfxWatch;
 	TStrongObjectPtr<UMaterialInterface> Material;
 	TStrongObjectPtr<UMaterialInstanceDynamic> MID;
 	TStrongObjectPtr<UTexture2D> CellTex, NoiseTex;
@@ -495,6 +497,7 @@ private:
 	void ReadCells(const TSet<int32>* Cells);
 	void SendMesh(bool bCreate);
 	void BindMaterial();
+	void UpdateDetail();
 	void MakeFlatTiles();
 };
 

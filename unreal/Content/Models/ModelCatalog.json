@@ -108,19 +108,19 @@
    "label": "structures.js MODEL_MAT",
    "material": "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
   },
+  "Model_MeshBasicMaterial_492258f0": {
+   "gaps": [
+    "MeshBasicMaterial (unlit) drawn as emissive"
+   ],
+   "label": null,
+   "material": "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0.MI_TCModel_MeshBasicMaterial_492258f0"
+  },
   "Model_MeshBasicMaterial_5fbbc196": {
    "gaps": [
     "MeshBasicMaterial (unlit) drawn as emissive"
    ],
    "label": null,
    "material": "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_5fbbc196.MI_TCModel_MeshBasicMaterial_5fbbc196"
-  },
-  "Model_MeshBasicMaterial_c03d9f34": {
-   "gaps": [
-    "MeshBasicMaterial (unlit) drawn as emissive"
-   ],
-   "label": null,
-   "material": "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34.MI_TCModel_MeshBasicMaterial_c03d9f34"
   },
   "Model_MeshLambertMaterial_1c47e846": {
    "gaps": [],
@@ -146,11 +146,6 @@
    "gaps": [],
    "label": null,
    "material": "/Game/Models/Materials/Instances/MI_TCModel_MeshLambertMaterial_fa4fabbd.MI_TCModel_MeshLambertMaterial_fa4fabbd"
-  },
-  "Model_MeshStandardMaterial_4612ce11": {
-   "gaps": [],
-   "label": null,
-   "material": "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11.MI_TCModel_MeshStandardMaterial_4612ce11"
   },
   "Model_PAINT": {
    "gaps": [],
@@ -179,50 +174,55 @@
    "label": "surfaces.js surface('brick')",
    "material": "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick"
   },
+  "Surface_brick_Painted": {
+   "gaps": [],
+   "label": "surfaces.js surface('brick', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_brick_Painted.MI_TCSurface_brick_Painted"
+  },
   "Surface_burlap": {
    "gaps": [],
    "label": "surfaces.js surface('burlap')",
    "material": "/Game/Models/Materials/Instances/MI_TCSurface_burlap.MI_TCSurface_burlap"
   },
-  "Surface_canvas": {
+  "Surface_burlap_Painted": {
    "gaps": [],
-   "label": "surfaces.js surface('canvas')",
-   "material": "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas"
+   "label": "surfaces.js surface('burlap', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_burlap_Painted.MI_TCSurface_burlap_Painted"
   },
   "Surface_canvas_Painted": {
    "gaps": [],
    "label": "surfaces.js surface('canvas', true)",
    "material": "/Game/Models/Materials/Instances/MI_TCSurface_canvas_Painted.MI_TCSurface_canvas_Painted"
   },
-  "Surface_darkwood": {
-   "gaps": [],
-   "label": "surfaces.js surface('darkwood')",
-   "material": "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
-  },
   "Surface_darkwood_Painted": {
    "gaps": [],
    "label": "surfaces.js surface('darkwood', true)",
    "material": "/Game/Models/Materials/Instances/MI_TCSurface_darkwood_Painted.MI_TCSurface_darkwood_Painted"
   },
-  "Surface_earth": {
+  "Surface_earth_Painted": {
    "gaps": [],
-   "label": "surfaces.js surface('earth')",
-   "material": "/Game/Models/Materials/Instances/MI_TCSurface_earth.MI_TCSurface_earth"
+   "label": "surfaces.js surface('earth', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_earth_Painted.MI_TCSurface_earth_Painted"
   },
-  "Surface_hedge": {
+  "Surface_hedge_Painted": {
    "gaps": [],
-   "label": "surfaces.js surface('hedge')",
-   "material": "/Game/Models/Materials/Instances/MI_TCSurface_hedge.MI_TCSurface_hedge"
+   "label": "surfaces.js surface('hedge', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_hedge_Painted.MI_TCSurface_hedge_Painted"
   },
   "Surface_plaster": {
    "gaps": [],
    "label": "surfaces.js surface('plaster')",
    "material": "/Game/Models/Materials/Instances/MI_TCSurface_plaster.MI_TCSurface_plaster"
   },
-  "Surface_rubble": {
+  "Surface_plaster_Painted": {
    "gaps": [],
-   "label": "surfaces.js surface('rubble')",
-   "material": "/Game/Models/Materials/Instances/MI_TCSurface_rubble.MI_TCSurface_rubble"
+   "label": "surfaces.js surface('plaster', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_plaster_Painted.MI_TCSurface_plaster_Painted"
+  },
+  "Surface_rubble_Painted": {
+   "gaps": [],
+   "label": "surfaces.js surface('rubble', true)",
+   "material": "/Game/Models/Materials/Instances/MI_TCSurface_rubble_Painted.MI_TCSurface_rubble_Painted"
   },
   "Surface_sandbag": {
    "gaps": [],
@@ -761,15 +761,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/armory/SM_armory_0_body.SM_armory_0_body",
      "name": "body",
@@ -794,7 +790,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -809,15 +808,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/armory/SM_armory_1_body.SM_armory_1_body",
      "name": "body",
@@ -842,7 +837,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -857,15 +855,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/armory/SM_armory_2_body.SM_armory_2_body",
      "name": "body",
@@ -890,7 +884,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -905,15 +902,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/armory/SM_armory_3_body.SM_armory_3_body",
      "name": "body",
@@ -938,7 +931,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -2657,11 +2653,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/barracks/SM_barracks_0_body.SM_barracks_0_body",
      "name": "body",
@@ -2701,11 +2697,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/barracks/SM_barracks_1_body.SM_barracks_1_body",
      "name": "body",
@@ -2745,11 +2741,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/barracks/SM_barracks_2_body.SM_barracks_2_body",
      "name": "body",
@@ -2789,11 +2785,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/barracks/SM_barracks_3_body.SM_barracks_3_body",
      "name": "body",
@@ -13861,11 +13857,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/depot/SM_depot_0_body.SM_depot_0_body",
      "name": "body",
@@ -13905,11 +13901,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/depot/SM_depot_1_body.SM_depot_1_body",
      "name": "body",
@@ -13949,11 +13945,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/depot/SM_depot_2_body.SM_depot_2_body",
      "name": "body",
@@ -13993,11 +13989,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/depot/SM_depot_3_body.SM_depot_3_body",
      "name": "body",
@@ -19491,11 +19487,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/gate/SM_gate_0_body.SM_gate_0_body",
      "name": "body",
@@ -19526,11 +19522,11 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/gate/SM_gate_0_door.SM_gate_0_door",
      "name": "door",
@@ -19570,13 +19566,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_body.SM_gate_0_body",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_1_body.SM_gate_1_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -19605,13 +19601,13 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_door.SM_gate_0_door",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_1_door.SM_gate_1_door",
      "name": "door",
      "opacity": 1.0,
      "parent": "body",
@@ -19649,13 +19645,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_body.SM_gate_0_body",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_2_body.SM_gate_2_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -19684,13 +19680,13 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_door.SM_gate_0_door",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_2_door.SM_gate_2_door",
      "name": "door",
      "opacity": 1.0,
      "parent": "body",
@@ -19728,13 +19724,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_body.SM_gate_0_body",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_3_body.SM_gate_3_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -19763,13 +19759,13 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/gate/SM_gate_0_door.SM_gate_0_door",
+     "mesh": "/Game/Models/Meshes/gate/SM_gate_3_door.SM_gate_3_door",
      "name": "door",
      "opacity": 1.0,
      "parent": "body",
@@ -22239,11 +22235,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/hq/SM_hq_0_body.SM_hq_0_body",
      "name": "body",
@@ -22283,11 +22279,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/hq/SM_hq_1_body.SM_hq_1_body",
      "name": "body",
@@ -22327,11 +22323,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/hq/SM_hq_2_body.SM_hq_2_body",
      "name": "body",
@@ -22371,11 +22367,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/hq/SM_hq_3_body.SM_hq_3_body",
      "name": "body",
@@ -22450,12 +22446,12 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34_Faded.MI_TCModel_MeshBasicMaterial_c03d9f34_Faded",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0_Faded.MI_TCModel_MeshBasicMaterial_492258f0_Faded",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT_Faded.MI_TCModel_VEHICLE_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34.MI_TCModel_MeshBasicMaterial_c03d9f34",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0.MI_TCModel_MeshBasicMaterial_492258f0",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/kaiju/SM_kaiju_0_turret.SM_kaiju_0_turret",
@@ -22634,12 +22630,12 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34_Faded.MI_TCModel_MeshBasicMaterial_c03d9f34_Faded",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0_Faded.MI_TCModel_MeshBasicMaterial_492258f0_Faded",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT_Faded.MI_TCModel_VEHICLE_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34.MI_TCModel_MeshBasicMaterial_c03d9f34",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0.MI_TCModel_MeshBasicMaterial_492258f0",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/kaiju/SM_kaiju_0_turret.SM_kaiju_0_turret",
@@ -22818,12 +22814,12 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34_Faded.MI_TCModel_MeshBasicMaterial_c03d9f34_Faded",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0_Faded.MI_TCModel_MeshBasicMaterial_492258f0_Faded",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT_Faded.MI_TCModel_VEHICLE_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34.MI_TCModel_MeshBasicMaterial_c03d9f34",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0.MI_TCModel_MeshBasicMaterial_492258f0",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/kaiju/SM_kaiju_0_turret.SM_kaiju_0_turret",
@@ -23002,12 +22998,12 @@
     },
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34_Faded.MI_TCModel_MeshBasicMaterial_c03d9f34_Faded",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0_Faded.MI_TCModel_MeshBasicMaterial_492258f0_Faded",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT_Faded.MI_TCModel_VEHICLE_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_c03d9f34.MI_TCModel_MeshBasicMaterial_c03d9f34",
+      "/Game/Models/Materials/Instances/MI_TCModel_MeshBasicMaterial_492258f0.MI_TCModel_MeshBasicMaterial_492258f0",
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/kaiju/SM_kaiju_0_turret.SM_kaiju_0_turret",
@@ -27031,11 +27027,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/motorpool/SM_motorpool_0_body.SM_motorpool_0_body",
      "name": "body",
@@ -27075,11 +27071,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/motorpool/SM_motorpool_1_body.SM_motorpool_1_body",
      "name": "body",
@@ -27119,11 +27115,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/motorpool/SM_motorpool_2_body.SM_motorpool_2_body",
      "name": "body",
@@ -27163,11 +27159,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/motorpool/SM_motorpool_3_body.SM_motorpool_3_body",
      "name": "body",
@@ -27207,11 +27203,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_burlap.MI_TCSurface_burlap"
+      "/Game/Models/Materials/Instances/MI_TCSurface_burlap_Painted.MI_TCSurface_burlap_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_burlap.MI_TCSurface_burlap"
+      "/Game/Models/Materials/Instances/MI_TCSurface_burlap_Painted.MI_TCSurface_burlap_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_bag/SM_piece_bag_1_root.SM_piece_bag_1_root",
      "name": "root",
@@ -27251,11 +27247,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick"
+      "/Game/Models/Materials/Instances/MI_TCSurface_brick_Painted.MI_TCSurface_brick_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick"
+      "/Game/Models/Materials/Instances/MI_TCSurface_brick_Painted.MI_TCSurface_brick_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_brick/SM_piece_brick_1_root.SM_piece_brick_1_root",
      "name": "root",
@@ -27471,11 +27467,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_rubble.MI_TCSurface_rubble"
+      "/Game/Models/Materials/Instances/MI_TCSurface_rubble_Painted.MI_TCSurface_rubble_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_rubble.MI_TCSurface_rubble"
+      "/Game/Models/Materials/Instances/MI_TCSurface_rubble_Painted.MI_TCSurface_rubble_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_chunk/SM_piece_chunk_1_root.SM_piece_chunk_1_root",
      "name": "root",
@@ -27515,11 +27511,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood_Painted.MI_TCSurface_darkwood_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood_Painted.MI_TCSurface_darkwood_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_dark/SM_piece_dark_1_root.SM_piece_dark_1_root",
      "name": "root",
@@ -27603,11 +27599,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_earth.MI_TCSurface_earth"
+      "/Game/Models/Materials/Instances/MI_TCSurface_earth_Painted.MI_TCSurface_earth_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_earth.MI_TCSurface_earth"
+      "/Game/Models/Materials/Instances/MI_TCSurface_earth_Painted.MI_TCSurface_earth_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_earth/SM_piece_earth_1_root.SM_piece_earth_1_root",
      "name": "root",
@@ -27647,11 +27643,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick"
+      "/Game/Models/Materials/Instances/MI_TCSurface_brick_Painted.MI_TCSurface_brick_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_brick.MI_TCSurface_brick"
+      "/Game/Models/Materials/Instances/MI_TCSurface_brick_Painted.MI_TCSurface_brick_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_gableBrick/SM_piece_gableBrick_1_root.SM_piece_gableBrick_1_root",
      "name": "root",
@@ -27691,11 +27687,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_stone.MI_TCSurface_stone"
+      "/Game/Models/Materials/Instances/MI_TCSurface_stone_Painted.MI_TCSurface_stone_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_stone.MI_TCSurface_stone"
+      "/Game/Models/Materials/Instances/MI_TCSurface_stone_Painted.MI_TCSurface_stone_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_gableStone/SM_piece_gableStone_1_root.SM_piece_gableStone_1_root",
      "name": "root",
@@ -27735,11 +27731,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_wood_Painted.MI_TCSurface_wood_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_wood_Painted.MI_TCSurface_wood_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_gableWood/SM_piece_gableWood_1_root.SM_piece_gableWood_1_root",
      "name": "root",
@@ -27779,11 +27775,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_plaster.MI_TCSurface_plaster"
+      "/Game/Models/Materials/Instances/MI_TCSurface_plaster_Painted.MI_TCSurface_plaster_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_plaster.MI_TCSurface_plaster"
+      "/Game/Models/Materials/Instances/MI_TCSurface_plaster_Painted.MI_TCSurface_plaster_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_gable/SM_piece_gable_1_root.SM_piece_gable_1_root",
      "name": "root",
@@ -27999,11 +27995,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood_Painted.MI_TCSurface_darkwood_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood_Painted.MI_TCSurface_darkwood_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_rail/SM_piece_rail_1_root.SM_piece_rail_1_root",
      "name": "root",
@@ -28087,11 +28083,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_hedge.MI_TCSurface_hedge"
+      "/Game/Models/Materials/Instances/MI_TCSurface_hedge_Painted.MI_TCSurface_hedge_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_hedge.MI_TCSurface_hedge"
+      "/Game/Models/Materials/Instances/MI_TCSurface_hedge_Painted.MI_TCSurface_hedge_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_shrub/SM_piece_shrub_1_root.SM_piece_shrub_1_root",
      "name": "root",
@@ -28219,11 +28215,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_stone.MI_TCSurface_stone"
+      "/Game/Models/Materials/Instances/MI_TCSurface_stone_Painted.MI_TCSurface_stone_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_stone.MI_TCSurface_stone"
+      "/Game/Models/Materials/Instances/MI_TCSurface_stone_Painted.MI_TCSurface_stone_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_stone/SM_piece_stone_1_root.SM_piece_stone_1_root",
      "name": "root",
@@ -28263,11 +28259,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_plaster.MI_TCSurface_plaster"
+      "/Game/Models/Materials/Instances/MI_TCSurface_plaster_Painted.MI_TCSurface_plaster_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_plaster.MI_TCSurface_plaster"
+      "/Game/Models/Materials/Instances/MI_TCSurface_plaster_Painted.MI_TCSurface_plaster_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_wall/SM_piece_wall_1_root.SM_piece_wall_1_root",
      "name": "root",
@@ -28395,11 +28391,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_wood_Painted.MI_TCSurface_wood_Painted"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCSurface_wood_Painted.MI_TCSurface_wood_Painted"
      ],
      "mesh": "/Game/Models/Meshes/piece_wood/SM_piece_wood_1_root.SM_piece_wood_1_root",
      "name": "root",
@@ -36323,15 +36319,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/shipyard/SM_shipyard_0_body.SM_shipyard_0_body",
      "name": "body",
@@ -36356,7 +36348,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -36371,15 +36366,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/shipyard/SM_shipyard_1_body.SM_shipyard_1_body",
      "name": "body",
@@ -36404,7 +36395,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -36419,15 +36413,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/shipyard/SM_shipyard_2_body.SM_shipyard_2_body",
      "name": "body",
@@ -36452,7 +36442,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -36467,15 +36460,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/shipyard/SM_shipyard_3_body.SM_shipyard_3_body",
      "name": "body",
@@ -36500,7 +36489,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -37087,17 +37079,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/supplycache/SM_supplycache_0_body.SM_supplycache_0_body",
      "name": "body",
@@ -37122,7 +37108,11 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2",
+      "body_mesh3"
+     ]
     }
    ],
    "scale": 1.0,
@@ -37137,17 +37127,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/supplycache/SM_supplycache_1_body.SM_supplycache_1_body",
      "name": "body",
@@ -37172,7 +37156,11 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2",
+      "body_mesh3"
+     ]
     }
    ],
    "scale": 1.0,
@@ -37187,17 +37175,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/supplycache/SM_supplycache_2_body.SM_supplycache_2_body",
      "name": "body",
@@ -37222,7 +37204,11 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2",
+      "body_mesh3"
+     ]
     }
    ],
    "scale": 1.0,
@@ -37237,17 +37223,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_canvas.MI_TCSurface_canvas",
-      "/Game/Models/Materials/Instances/MI_TCSurface_darkwood.MI_TCSurface_darkwood",
-      "/Game/Models/Materials/Instances/MI_TCSurface_wood.MI_TCSurface_wood"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/supplycache/SM_supplycache_3_body.SM_supplycache_3_body",
      "name": "body",
@@ -37272,7 +37252,11 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "body_mesh1",
+      "body_mesh2",
+      "body_mesh3"
+     ]
     }
    ],
    "scale": 1.0,
@@ -39555,11 +39539,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/tower/SM_tower_0_body.SM_tower_0_body",
      "name": "body",
@@ -39599,13 +39583,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/tower/SM_tower_0_body.SM_tower_0_body",
+     "mesh": "/Game/Models/Meshes/tower/SM_tower_1_body.SM_tower_1_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -39643,13 +39627,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/tower/SM_tower_0_body.SM_tower_0_body",
+     "mesh": "/Game/Models/Meshes/tower/SM_tower_2_body.SM_tower_2_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -39687,13 +39671,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/tower/SM_tower_0_body.SM_tower_0_body",
+     "mesh": "/Game/Models/Meshes/tower/SM_tower_3_body.SM_tower_3_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -39781,7 +39765,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/train/SM_train_0_hull.SM_train_0_hull",
+     "mesh": "/Game/Models/Meshes/train/SM_train_1_hull.SM_train_1_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -39825,7 +39809,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/train/SM_train_0_hull.SM_train_0_hull",
+     "mesh": "/Game/Models/Meshes/train/SM_train_2_hull.SM_train_2_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -39869,7 +39853,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_VEHICLE_PAINT.MI_TCModel_VEHICLE_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/train/SM_train_0_hull.SM_train_0_hull",
+     "mesh": "/Game/Models/Meshes/train/SM_train_3_hull.SM_train_3_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -40067,7 +40051,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_BLADE_MAT.MI_TCModel_BLADE_MAT"
      ],
-     "mesh": "/Game/Models/Meshes/fighter/SM_fighter_1_prop_0.SM_fighter_1_prop_0",
+     "mesh": "/Game/Models/Meshes/transport/SM_transport_0_prop_0.SM_transport_0_prop_0",
      "name": "prop_0",
      "opacity": 1.0,
      "parent": "root",
@@ -40100,7 +40084,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_BLADE_MAT.MI_TCModel_BLADE_MAT"
      ],
-     "mesh": "/Game/Models/Meshes/fighter/SM_fighter_1_prop_0.SM_fighter_1_prop_0",
+     "mesh": "/Game/Models/Meshes/transport/SM_transport_0_prop_0.SM_transport_0_prop_0",
      "name": "prop_1",
      "opacity": 1.0,
      "parent": "root",
@@ -40133,7 +40117,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_BLADE_MAT.MI_TCModel_BLADE_MAT"
      ],
-     "mesh": "/Game/Models/Meshes/fighter/SM_fighter_1_prop_0.SM_fighter_1_prop_0",
+     "mesh": "/Game/Models/Meshes/transport/SM_transport_0_prop_0.SM_transport_0_prop_0",
      "name": "prop_2",
      "opacity": 1.0,
      "parent": "root",
@@ -40215,7 +40199,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_BLADE_MAT.MI_TCModel_BLADE_MAT"
      ],
-     "mesh": "/Game/Models/Meshes/transport/SM_transport_2_prop_0.SM_transport_2_prop_0",
+     "mesh": "/Game/Models/Meshes/transport/SM_transport_0_prop_0.SM_transport_0_prop_0",
      "name": "prop_0",
      "opacity": 1.0,
      "parent": "root",
@@ -40248,7 +40232,7 @@
      "materials": [
       "/Game/Models/Materials/Instances/MI_TCModel_BLADE_MAT.MI_TCModel_BLADE_MAT"
      ],
-     "mesh": "/Game/Models/Meshes/transport/SM_transport_2_prop_0.SM_transport_2_prop_0",
+     "mesh": "/Game/Models/Meshes/transport/SM_transport_0_prop_0.SM_transport_0_prop_0",
      "name": "prop_1",
      "opacity": 1.0,
      "parent": "root",
@@ -40577,11 +40561,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/wall/SM_wall_0_body.SM_wall_0_body",
      "name": "body",
@@ -40621,13 +40605,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/wall/SM_wall_0_body.SM_wall_0_body",
+     "mesh": "/Game/Models/Meshes/wall/SM_wall_1_body.SM_wall_1_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -40665,13 +40649,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/wall/SM_wall_0_body.SM_wall_0_body",
+     "mesh": "/Game/Models/Meshes/wall/SM_wall_2_body.SM_wall_2_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -40709,13 +40693,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT_Faded.MI_TCModel_MODEL_MAT_Faded"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MODEL_MAT.MI_TCModel_MODEL_MAT"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/wall/SM_wall_0_body.SM_wall_0_body",
+     "mesh": "/Game/Models/Meshes/wall/SM_wall_3_body.SM_wall_3_body",
      "name": "body",
      "opacity": 1.0,
      "parent": "",
@@ -40753,15 +40737,11 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11_Faded.MI_TCModel_MeshStandardMaterial_4612ce11_Faded",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11.MI_TCModel_MeshStandardMaterial_4612ce11",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
      "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_0_hull.SM_worldbase_0_hull",
      "name": "hull",
@@ -40786,7 +40766,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "hull_mesh1",
+      "hull_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -40801,17 +40784,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11_Faded.MI_TCModel_MeshStandardMaterial_4612ce11_Faded",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11.MI_TCModel_MeshStandardMaterial_4612ce11",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_0_hull.SM_worldbase_0_hull",
+     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_1_hull.SM_worldbase_1_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -40834,7 +40813,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "hull_mesh1",
+      "hull_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -40849,17 +40831,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11_Faded.MI_TCModel_MeshStandardMaterial_4612ce11_Faded",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11.MI_TCModel_MeshStandardMaterial_4612ce11",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_0_hull.SM_worldbase_0_hull",
+     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_2_hull.SM_worldbase_2_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -40882,7 +40860,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "hull_mesh1",
+      "hull_mesh2"
+     ]
     }
    ],
    "scale": 1.0,
@@ -40897,17 +40878,13 @@
    "parts": [
     {
      "faded_materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11_Faded.MI_TCModel_MeshStandardMaterial_4612ce11_Faded",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT_Faded.MI_TCModel_PAINT_Faded"
      ],
      "hidden": false,
      "materials": [
-      "/Game/Models/Materials/Instances/MI_TCModel_MeshStandardMaterial_4612ce11.MI_TCModel_MeshStandardMaterial_4612ce11",
-      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT",
-      "/Game/Models/Materials/Instances/MI_TCSurface_sandbag.MI_TCSurface_sandbag"
+      "/Game/Models/Materials/Instances/MI_TCModel_PAINT.MI_TCModel_PAINT"
      ],
-     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_0_hull.SM_worldbase_0_hull",
+     "mesh": "/Game/Models/Meshes/worldbase/SM_worldbase_3_hull.SM_worldbase_3_hull",
      "name": "hull",
      "opacity": 1.0,
      "parent": "",
@@ -40930,7 +40907,10 @@
       ]
      },
      "socket": "",
-     "sockets": []
+     "sockets": [
+      "hull_mesh1",
+      "hull_mesh2"
+     ]
     }
    ],
    "scale": 1.0,

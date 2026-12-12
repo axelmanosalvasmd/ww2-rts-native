@@ -1988,8 +1988,8 @@ bool FTCMatchOptionsPreviewTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("a body that is not JSON"), O.AddMapFileText(TEXT("bocage"), TEXT("<html>"), &Why));
 	}
 
-	// The pinned reference's own map files, read from disk (served the same: mapForClient leaves these fields alone)
-	const FString Dir = FPaths::Combine(FPaths::ProjectDir(), TEXT("../reference/ww2-rts/maps"));
+	// Check the bundled maps that standalone guests use against the pinned previewMap results.
+	const FString Dir = FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data/Maps"));
 	TMap<FString, FTCMapPreviewSource> Loaded;
 	for (const TCMOptT::FExpectedPreview& E : TCMOptT::DiskPreviews)
 	{
@@ -1997,7 +1997,7 @@ bool FTCMatchOptionsPreviewTest::RunTest(const FString& Parameters)
 		{
 			FString Body;
 			const FString File = FPaths::Combine(Dir, FString(E.Map) + TEXT(".json"));
-			if (!FFileHelper::LoadFileToString(Body, *File)) { AddWarning(FString::Printf(TEXT("%s not found: its preview was not checked"), *File)); continue; }
+			if (!TestTrue(FString::Printf(TEXT("bundled preview map %s loads"), E.Map), FFileHelper::LoadFileToString(Body, *File))) return false;
 			FTCMapPreviewSource Source;
 			FString Why;
 			const TSharedPtr<FJsonObject> Obj = TCMOptT::Parse(Body);

@@ -10,6 +10,8 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "World/TCGroundSurface.h"
 #include "World/TCScatter.h"
+#include "World/TCMapArt.h"
+#include "Engine/Texture2D.h"
 #include "World/TCWorldObjects.h"
 #include "World/TCGroundPaint.h"
 #include <algorithm>
@@ -45,6 +47,33 @@ namespace TCTerrainImpl
 		case 'A': return FColor(226, 220, 204);
 		default: return FColor(108, 118, 69);
 		}
+	}
+	// Bound once per start. At most 44,000 bytes. Paint never enters the
+	// physical road mask, height queries, picking, fog or cell updates.
+	void BindLandscape(UMaterialInstanceDynamic* Mid, const FTCMatchState& State)
+	{
+		if (!Mid) return;
+		const FTCMap& Map = State.Map;
+		const auto Place = TCMapArt::Identify(Map.Name, Map.W, Map.H, Map.bWorld, State.MapPoints);
+		Mid->SetScalarParameterValue(TEXT("LandscapeId"), 0.f);
+		if (Place == TCMapArt::EPlace::Generic) return;
+		TArray<FColor> Pixels;
+		Pixels.Reserve(Map.W * Map.H);
+		for (int32 Y = 0; Y < Map.H; ++Y) for (int32 X = 0; X < Map.W; ++X)
+		{
+			const auto Surface = TCMapArt::Ground(Place, X, Y, Map.Chars.GetData(), Map.W, Map.H);
+			Pixels.Add(FLinearColor(Surface.R, Surface.G, Surface.B, Surface.Paving).ToFColorSRGB());
+		}
+		const TConstArrayView64<uint8> Bytes(reinterpret_cast<const uint8*>(Pixels.GetData()), Pixels.Num() * sizeof(FColor));
+		UTexture2D* Plan = UTexture2D::CreateTransient(Map.W, Map.H, PF_B8G8R8A8, NAME_None, Bytes);
+		if (!Plan) return;
+		Plan->SRGB = true;
+		Plan->NeverStream = true;
+		Plan->AddressX = Plan->AddressY = TA_Clamp;
+		Plan->Filter = TF_Bilinear;
+		Plan->UpdateResource();
+		Mid->SetTextureParameterValue(TEXT("LandscapePlan"), Plan);
+		Mid->SetScalarParameterValue(TEXT("LandscapeId"), static_cast<float>(Place));
 	}
 	constexpr const TCHAR* ReliefMaterialPath = TEXT("/Game/Relief/M_TCRelief.M_TCRelief");
 	constexpr const TCHAR* FallbackMaterialPath = TEXT("/Game/Models/Materials/Look/M_TCGroundLambert.M_TCGroundLambert");
@@ -99,6 +128,7 @@ void ATCTerrain::ResetFrom(const FTCMatchState& State)
 	GfxWatch.TakeChanged();
 	const bool bLowRelief = TCRenderer34::ReliefLow(State.Map.bWorld, FTCGraphics::Get().Budget().bReliefLow, TCRenderer34::HighRelief());
 	EnsureMaterial(bLowRelief);
+	TCTerrainImpl::BindLandscape(MaterialMid.Get(), State);
 	const double T0 = FPlatformTime::Seconds();
 	StartRows = State.Map.Chars;
 	ReliefCore.Reset(W, H, bLowRelief, ChunkCells, true);
@@ -283,6 +313,28 @@ float ATCTerrain::WaterAt(float X, float Z) const
 	return W > 0 ? (float)ReliefCore.WaterAt(X, Z) : std::numeric_limits<float>::quiet_NaN();
 }
 
+// The relief material filters a 3 x 3 neighbourhood in metres. Nine bits fit
+// exactly even in half precision UVs. Gravel yards have no tyre tracks.
+static uint16 RoadNeighbourhood(const TCRelief::FRelief& Surface, int32 Cell, int32 Width)
+{
+	if (Cell < 0 || Cell >= (int32)Surface.InKnown.size() || !Surface.InKnown[Cell]) return 0;
+	const int32 X = Cell % Width;
+	uint16 Bits = 0;
+	for (int32 DY = -1; DY <= 1; ++DY)
+	{
+		for (int32 DX = -1; DX <= 1; ++DX)
+		{
+			const int32 C = Cell + DY * Width + DX;
+			if (X + DX >= 0 && X + DX < Width && C >= 0 && C < (int32)Surface.InKnown.size() &&
+				Surface.InKnown[C] && Surface.InRoad[C] && Surface.InGrid[C] == 'D')
+			{
+				Bits |= 1 << ((DY + 1) * 3 + DX + 1);
+			}
+		}
+	}
+	return Bits;
+}
+
 void ATCTerrain::UploadChunk(const FTCMatchState& State, int32 Chunk, bool bShape)
 {
 	if (bShape) UploadFrontierSeal(Chunk);
@@ -294,6 +346,7 @@ void ATCTerrain::UploadChunk(const FTCMatchState& State, int32 Chunk, bool bShap
 	Verts.SetNumUninitialized(NV); Normals.SetNumUninitialized(NV); Colors.SetNumUninitialized(NV);
 	UV0.SetNumUninitialized(NV); UV1.SetNumUninitialized(NV); UV2.SetNumUninitialized(NV); UV3.SetNumUninitialized(NV);
 	int32 LastOwner = -1;
+	uint16 Roads = 0;
 	FLinearColor LastColor;
 	for (int32 I = 0; I < NV; I++)
 	{
@@ -303,9 +356,14 @@ void ATCTerrain::UploadChunk(const FTCMatchState& State, int32 Chunk, bool bShap
 		UV0[I] = FVector2D(P.Uv[I * 2], P.Uv[I * 2 + 1]);
 		UV1[I] = FVector2D(P.Paint[I * 4], P.Paint[I * 4 + 1]);     // rock, lip
 		UV2[I] = FVector2D(P.Paint[I * 4 + 2], P.Paint[I * 4 + 3]); // foot, damp
-		UV3[I] = FVector2D(P.Scar[I], 0.0);
 		const int32 Owner = P.Owner[I];
-		if (Owner != LastOwner) { LastOwner = Owner; LastColor = CellColor(State, Owner); }
+		if (Owner != LastOwner)
+		{
+			LastOwner = Owner;
+			LastColor = CellColor(State, Owner);
+			Roads = RoadNeighbourhood(ReliefCore, Owner, W);
+		}
+		UV3[I] = FVector2D(P.Scar[I], Roads);
 		Colors[I] = LastColor;
 	}
 	// A fog flip only recolours: the section keeps its buffers (the engine wants the positions passed again). If the
@@ -636,6 +694,24 @@ bool FTCTerrainReliefOracleTest::RunTest(const FString& Parameters)
 	AddInfo(FString::Printf(TEXT("relief oracle: %d cases, %d hAt samples (worst %.2e m), %d rays (worst %.2e m), %d mismatches"), Cases.Num(), Samples, WorstH, Rays, WorstRay, Bad));
 	TestEqual(TEXT("cases"), Cases.Num(), 40);
 	return Bad == 0;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTCTerrainRoadNeighbourhoodTest, "ThreeCrossroads.Terrain.RoadNeighbourhood", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FTCTerrainRoadNeighbourhoodTest::RunTest(const FString& Parameters)
+{
+	TCRelief::FRelief R;
+	R.InKnown.assign(9, 1);
+	R.InRoad.assign(9, 1);
+	R.InGrid.assign(9, 'D');
+	TestEqual(TEXT("crossroads"), (int32)RoadNeighbourhood(R, 4, 3), 511);
+	TestEqual(TEXT("no wrap at row end"), (int32)RoadNeighbourhood(R, 2, 3), 216);
+	R.InKnown[1] = 0;
+	R.InGrid[3] = '.';
+	R.InRoad[5] = 0;
+	TestEqual(TEXT("omit hidden, town and unpainted neighbours"), (int32)RoadNeighbourhood(R, 4, 3), 469);
+	TestEqual(TEXT("no marks in unknown cells"), (int32)RoadNeighbourhood(R, 1, 3), 0);
+	TestEqual(TEXT("no tracks from gravel yards"), (int32)RoadNeighbourhood(R, 3, 3) & 16, 0);
+	return true;
 }
 
 // The actor on a small map with every relief feature (a ramp, a 3-level cliff, a trench, a road, a river with a ford and

@@ -377,13 +377,17 @@ def env_texture(png):
 
 def collection(row):
     mpc = fresh(LOOK + '/MPC_TCLook', unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
+    # Preserve parameter GUIDs on art reimports. The animated flag, water and
+    # infantry kit also reference this collection from their own materials.
+    existing = {str(p.get_editor_property('parameter_name')): p.copy()
+                for p in mpc.get_editor_property('vector_parameters')}
     k = row['hemiI']
     vectors = []
     for name, value in (('HemiTop', [c * k for c in hex_linear(row['top'])] + [1.0]), ('HemiBottom', [c * k for c in hex_linear(row['bottom'])] + [1.0]),
                         # z 0 by default: the masters' node is inert until ATCLighting (or TCLookCompare) turns it on, which it
                         # does only without static lighting (TCLook::IndirectInMaterials)
                         ('Env', [0.38 * (0.7 + 0.3 * min(row['sunI'] / 3.2, 1.0)), 0.0, 0.0, 0.0])):
-        p = unreal.CollectionVectorParameter()
+        p = existing.get(name) or unreal.CollectionVectorParameter()
         p.set_editor_property('parameter_name', name)
         p.set_editor_property('default_value', unreal.LinearColor(*value))
         vectors.append(p)

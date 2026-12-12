@@ -209,3 +209,41 @@ Fixes made while integrating (each one changes the imported content; re-run step
 - `build-worker.mjs`: a material whose color is the owner's in every look (`unit-models.js cloth(f.color)`, the inline
   structures' flag: only `worldbase`) was exported in the no-slot gray; it is now marked `ownerColor` and the importer
   colors it from the instance's owner color.
+
+### Native Blender library
+
+Start with a validated export from the steps above. Keep it as the input library.
+Use an empty, separate output directory for the replacement catalogue and an
+editable scene outside the project. For example, from the repository root run
+
+```sh
+blender --background --factory-startup --threads 2 --python-exit-code 1 \
+  --python unreal/Tools/models/blender/build.py -- \
+  --base "$BASE" --out "$OUT" --blend "$WORK/Crossroads.blend"
+node unreal/Tools/models/validate-models.mjs --out "$OUT" --validator "$VALIDATOR" --report "$WORK/validation.json"
+python3 unreal/Tools/models/import-models.py --manifest "$OUT/manifest.json" \
+  --work "$PROJECT_DIR/Saved/ModelImport" --selftest --jobs 1
+```
+
+Blender 4.2 LTS was used for this pass. The script packs the surface images,
+groups the models by catalogue id and keeps the simplified copies hidden.
+The GLB exports use the original metre scale and local pivots. Keep the source
+scripts and runtime catalogues in Git, and the ready-to-play Unreal assets in
+Git LFS. Generated Blender scenes, intermediate exports and machine-specific
+import reports stay in build storage. Players only need the files in Git and
+LFS. They can skip all generation steps.
+
+The mesh importer and distance mesh installer clear temporary GLB file paths
+before saving. To update these meshes, use the manifest and the scripts below.
+The local import report records the source and asset hashes.
+
+Use the new manifest for the Unreal import. Rebuild world materials, look assets
+and wheel tracks in that order. When moving the lighting collection between
+projects, also regenerate the [bridge section material](../bridge-replay/README.md)
+with `bridge-replay/make-section-material.py`. It refers to the lighting
+parameters by ID. Then run `blender/install-lods.py` as an Unreal
+Python commandlet, with `--manifest "$OUT/manifest.json" --work "$WORK/lod"
+--report "$WORK/lod.json"`. Run crowd look, cloth, water and relief generators,
+then attach fog last. Reopen with the same LOD command and `--verify`, and run
+the model and world material verification commands. A new mesh import resets
+material assignments, so repeat the material passes after every reimport.

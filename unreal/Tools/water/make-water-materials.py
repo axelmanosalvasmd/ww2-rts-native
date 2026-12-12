@@ -1,4 +1,4 @@
-"""Generates /Game/Water (unreal/Content/Water): the water and apron materials, ports of the pinned reference shaders.
+"""Generates /Game/Water (unreal/Content/Water) from the original coverage, depth, flow, ford and fog inputs.
 
     M_TCWater   client/water.js FRAG_COLOR, FRAG_ROUGH, FRAG_NORMAL and FRAG_SHEEN on a MeshStandardMaterial (roughness
                 0.46, metalness 0, transparent, no depth write): translucent, lit per pixel (Surface ForwardShading),
@@ -25,11 +25,12 @@ import hashlib
 import json
 import os
 import sys
+from pathlib import Path
 
 import unreal
 
 ROOT = '/Game/Water'
-TOOL_VERSION = 4
+TOOL_VERSION = 6
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 REF = os.path.join(REPO, 'reference', 'ww2-rts')
@@ -67,34 +68,42 @@ WATER_HLSL = '''float2 xz = WPos.xy * 0.01;
 float4 wm = Mask.SampleLevel(MaskSampler, xz / Size.xy, 0);
 float cover = smoothstep(0.26, 0.34, wm.r);
 float deep = smoothstep(0.3, 0.85, wm.g), ford = smoothstep(0.25, 0.6, wm.b), bridge = wm.a;
-float2 nuv = xz / 9.0;
-float4 nA = Noise.Sample(NoiseSampler, xz / 31.0 + Time * float2(0.004, -0.003));
+// Cross the long wave with a second bearing and bend the shorter ripples
+// through it. Cache the same two samples for both the tint and normal.
+float2 broad = float2(0.84*xz.x - 0.54*xz.y, 0.54*xz.x + 0.84*xz.y);
+float4 nA = Noise.Sample(NoiseSampler, broad / 28.7 + Time * float2(0.004, -0.003));
+float2 nuv = float2(0.93*xz.x + 0.37*xz.y, 0.93*xz.y - 0.37*xz.x) / 8.4;
+nuv += 0.14 * (nA.ar - 0.5);
 float4 n0;
 if (Low > 0.5) n0 = Noise.Sample(NoiseSampler, nuv);
 else
 {
 	// two copies of the ripples slide along the flow half a cycle apart and cross-fade, so nothing stretches forever
 	float p0 = frac(Time * 0.22), p1 = frac(Time * 0.22 + 0.5), k0 = 1.0 - abs(1.0 - 2.0 * p0);
-	float2 drift = Flow * (2.2 / 9.0);
+	float2 drift = float2(0.93*Flow.x + 0.37*Flow.y, 0.93*Flow.y - 0.37*Flow.x) * (2.2 / 8.4);
 	n0 = lerp(Noise.Sample(NoiseSampler, nuv - drift * p1 + 0.37), Noise.Sample(NoiseSampler, nuv - drift * p0), k0);
 }
 // fine detail fades out when a pixel covers more ground than a ripple, so far water does not shimmer
 float detail = 1.0 - smoothstep(0.12, 0.45, length(fwidth(xz)));
 // calmer in open water, with slow patches of rougher and smoother water so a big sea does not show the tiling
-float chop = lerp(0.32, 0.16, ford) * lerp(1.0, 0.6, deep) * (0.45 + 0.9 * nA.a);
-float2 slope = (n0.gb * 2.0 - 1.0) * chop * lerp(0.35, 1.0, detail) + (nA.gb * 2.0 - 1.0) * 0.08;
+float chop = lerp(0.24, 0.14, ford) * lerp(1.0, 0.6, deep) * (0.47 + 0.94 * nA.a);
+float2 ripple = n0.gb * 2.0 - 1.0, swell = nA.gb * 2.0 - 1.0;
+float2 slope = float2(0.93*ripple.x - 0.37*ripple.y, 0.37*ripple.x + 0.93*ripple.y) * chop * lerp(0.26, 1.0, detail)
+             + float2(0.84*swell.x + 0.54*swell.y, 0.84*swell.y - 0.54*swell.x) * 0.064;
 float3 wN = normalize(float3(-slope.x, 1.0, -slope.y));
 float3 wCol = lerp(%(shallow)s, %(deep)s, deep);
 wCol = lerp(wCol, %(ford)s, ford);
-wCol *= 0.93 + 0.14 * nA.r;
+wCol *= 0.82 + 0.34 * nA.a;
+wCol *= lerp(float3(0.89, 1.04, 1.01), float3(0.83, 1.04, 1.21), deep);
 // pebbles on the ford bed show through the shallow water
 wCol *= 1.0 - 0.2 * ford * smoothstep(0.62, 0.8, Noise.Sample(NoiseSampler, xz / 2.3 + 0.21).a);
 // light dry-brushed ripple crests that ride the flow, more of them over the shallow fords
-float crest = smoothstep(lerp(0.64, 0.56, ford), 0.84, n0.r) * (1.0 - 0.5 * deep) * detail;
-wCol = lerp(wCol, %(foam)s, crest * (0.14 + 0.3 * ford) * FoamOn);
+float crest = smoothstep(lerp(0.70, 0.60, ford), 0.89, n0.r + (nA.r-0.5)*0.19)
+            * (1.0 - 0.48 * deep) * detail * smoothstep(0.20, 0.69, nA.a);
+wCol = lerp(wCol, %(foam)s, crest * (0.10 + 0.25 * ford) * FoamOn);
 // a broken pale band where the water meets the bank
 float brk = smoothstep(0.35, 0.75, n0.a * 0.6 + nA.a * 0.6 - 0.1);
-float wFoam = (1.0 - smoothstep(0.31, 0.52, wm.r)) * (0.25 + 0.75 * brk) * 0.8;
+float wFoam = (1.0 - smoothstep(0.29, 0.48, wm.r + (n0.a-0.5)*0.13)) * (0.05 + 0.44 * brk);
 // foam hugging the bridge piers, plus a short wake downstream of each bridge
 float ring = smoothstep(0.03, 0.14, bridge) * (1.0 - smoothstep(0.3, 0.55, bridge));
 if (Low < 0.5)
@@ -102,7 +111,7 @@ if (Low < 0.5)
 	float up = Mask.SampleLevel(MaskSampler, (xz - Flow * 3.5) / Size.xy, 0).a;
 	ring = max(ring, smoothstep(0.25, 0.65, up) * (1.0 - smoothstep(0.08, 0.35, bridge)) * brk);
 }
-wFoam = max(wFoam, ring * (0.55 + 0.45 * brk)) * FoamOn;
+wFoam = max(wFoam, ring * (0.09 + 0.46 * brk)) * FoamOn;
 wCol = lerp(wCol, %(foam)s, wFoam);
 float alpha = cover < 0.004 ? 0.0 : cover * max(lerp(0.86, 0.6, ford), wFoam * 0.95);
 float fogK = pow(Fog.SampleLevel(FogSampler, xz / Size.xy, 0).r, FogGamma);
@@ -117,6 +126,7 @@ return float4(lerp(0.46, 0.95, wFoam), 0.5 * fogK, 0.0, 0.0);
 ''' % dict(shallow=hlsl3(SHALLOW), deep=hlsl3(DEEP), ford=hlsl3(FORD), foam=hlsl3(FOAM), sky=hlsl3(SKY))
 
 # client/apron.js FRAG_COLOR (and STEP_GLSL, apNoise, apLinear), then fogOverlayShader's darkening, as the base colour
+MEADOW = (Path(HERE).parent / 'terrain' / 'meadow.ush').read_text(encoding='utf-8')
 APRON_HLSL = '''float2 apw = WPos.xy * 0.01;
 float apy = WPos.z * 0.01;
 float2 apu = apw / 2.0;
@@ -182,6 +192,17 @@ if (apWet > 0.06 && apWet < 0.94) { float kk = 1.0 - abs(apWet - 0.5) * 2.2; if 
 apc = lerp(dot(apc, float3(0.3, 0.59, 0.11)).xxx, apc, 1.0 - 0.25 * AP_STEP(apd / 14.0));
 float3 apcl = saturate(apc);
 float3 col = lerp(pow(apcl * 0.9478672986 + 0.0521327014, 2.4), apcl * 0.0773993808, step(apcl, 0.04045));
+// Continue the grass projection outside the map before fading it into haze.
+// Keep the existing weights, shore colour and desaturation of the outer rim.
+[branch] if (Low < 0.5)
+{
+    float2 p = apw;
+    float grass = apwt[0];
+    float3 area = col;
+''' + MEADOW + '''
+    float3 muted = lerp(sward, dot(sward, float3(0.3,0.59,0.11)).xxx, 0.25 * AP_STEP(apd / 14.0));
+    col = lerp(col, muted, grass * 0.99);
+}
 // the same warm lift with height as the map's relief paint, so the two match at the edge
 col *= lerp(float3(1.01, 0.98, 0.92), float3(1.12, 1.05, 0.98), smoothstep(-5.0, 10.0, apy));
 // the playable area's edge: past it the ground is darker and greyer, easing in over 14 m (a soft margin, no line)
@@ -312,6 +333,16 @@ def apron_material():
             ('TileSRGB', expr(mat, unreal.MaterialExpressionScalarParameter, X, row(), parameter_name='TileSRGB', default_value=0.0), ''),
             ('TileTint', expr(mat, unreal.MaterialExpressionScalarParameter, X, row(), parameter_name='TileTint', default_value=0.0), ''),
             ('FogGamma', expr(mat, unreal.MaterialExpressionScalarParameter, X, row(), parameter_name='FogGamma', default_value=1.0), '')]
+    # Keep the separate water-only import usable without the ground textures.
+    detail = ['/Game/Terrain/Textures/T_TCGround_' + t for t in ('grass', 'road')]
+    if all(eal.does_asset_exist(p) for p in detail):
+        low = expr(mat, unreal.MaterialExpressionScalarParameter, X, row(), parameter_name='Low', default_value=0.0)
+    else:
+        low = expr(mat, unreal.MaterialExpressionConstant, X, row(), r=1.0)
+    ins.append(('Low', low, ''))
+    for name, path in zip(('Sward', 'Gravel'), detail):
+        texture = eal.load_asset(path) if eal.does_asset_exist(path) else white()
+        ins.append((name, expr(mat, unreal.MaterialExpressionTextureObject, X, row(), texture=texture), ''))
     c = custom(mat, APRON_HLSL, ins, T.CMOT_FLOAT3, -700, 0, 'TCApron')
     connect_prop(c, '', P.MP_BASE_COLOR)
     connect_prop(expr(mat, unreal.MaterialExpressionConstant, -450, 200, r=0.0), '', P.MP_SPECULAR)

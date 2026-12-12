@@ -1,5 +1,7 @@
 #include "World/TCApron.h"
 #include "World/TCWorld31Horizon.h"
+#include "Client/TCRenderer34.h"
+#include "Client/TCRenderer34Policy.h"
 #include "World/TCWater.h"
 #include "World/TCWorldObjects.h"
 #include "World/TCFogFrontier.h"
@@ -255,11 +257,20 @@ void FTCApron::SendMesh(bool bCreate)
 	Mesh->SetVisibility(true);
 }
 
+void FTCApron::UpdateDetail()
+{
+	// Use the same presentation tier on both sides of the map edge.
+	const bool bLow = TCRenderer34::ReliefLow(bWorld, FTCGraphics::Get().Budget().bReliefLow, TCRenderer34::HighRelief());
+	MID->SetScalarParameterValue(TEXT("Low"), bLow ? 1.f : 0.f);
+}
+
 void FTCApron::BindMaterial()
 {
 	if (!Mesh.IsValid() || !Material.IsValid() || W <= 0) return;
 	if (!MID.IsValid()) MID.Reset(UMaterialInstanceDynamic::Create(Material.Get(), GetTransientPackage()));
 	UMaterialInstanceDynamic* D = MID.Get();
+	GfxWatch.TakeChanged();
+	UpdateDetail();
 	for (int32 M = 0; M < 6 && M < TileTex.Num(); M++) D->SetTextureParameterValue(TCApronView::TileNames[M], TileTex[M].Get());
 	D->SetTextureParameterValue(TEXT("Cells"), CellTex.Get());
 	D->SetTextureParameterValue(TEXT("Noise"), NoiseTex.Get());
@@ -318,6 +329,7 @@ void FTCApron::Flush(const FTCMatchState& State, bool bRevealAll)
 	// the frontier's texture is made at its start, after this apron's material was bound: bind it once it is there
 	if (MID.IsValid())
 	{
+		if (GfxWatch.TakeChanged()) UpdateDetail();
 		UTexture* Want = FogTexture();
 		if (Want != BoundFog.Get()) { MID->SetTextureParameterValue(TEXT("Fog"), Want); BoundFog = Want; }
 	}

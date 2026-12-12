@@ -33,6 +33,10 @@ The launchers use `C:\Program Files\Epic Games\UE_5.8` and `/Users/Shared/Epic G
 
 **Test status.** Two source-built Linux guests joined a packaged Linux host, played World Conquest and returned to the lobby. Native Windows and Mac builds and a match across all three operating systems still need verification.
 
+### Models and terrain
+
+The Linux package and source guests use the same 98 remade models. These include four factions’ vehicles and buildings, transport aircraft, landing craft and village scenery. Three Crossroads has orchards and farm plots. Hurtgen Forest has denser woodland that thins at roads and riverbanks. Git LFS supplies the ready-to-play assets, including simplified meshes for distant views. You can join a game without Blender or an import step. The [asset guide](unreal/Tools/models/README.md#native-blender-library) covers regeneration.
+
 ## Linux host and solo play
 
 **Linux development build.** The package includes the Unreal client, the Rust server and a private host for World Conquest and three-player Conquest. From the unpacked package, run `./play.sh` to open the menu.

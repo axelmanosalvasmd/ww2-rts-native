@@ -18,7 +18,8 @@ soldiers, against 0.43 for the same men drawn with the catalog's M_TCModel figur
 So these materials take the two HLSL nodes and every parameter they read from the patched M_TCModel itself (read here,
 not copied by hand) and feed them the crowd's own vertex data, as infantry-authored.js builds it:
   body   color = 1 + (tunic / sourceGrey - 1) * cloth  (the faction tunic, MI_InfantryCrowd_<tag> Tunic; cloth = vertex
-         color R), matId = cloth > 0.5 ? wool : plain, modelUV = (uv, 1 + cloth); no owner or vehicle tint
+         color R), matId = cloth > 0.5 ? wool : plain, modelUV = (uv, 1 + cloth). A pair of owner tabs follows
+         the cloth in bind space. Both body LODs read the same linear player colour from floats 14 through 16.
   kit    color = the vertex color (linear), matId = the kit piece's material (KitMat, the MATS index of its slot)
 plus the grime unit-models.js mergeParts bakes into each soldier vertex's matId (LOOKS.soldier: mud below 0.3 m,
 dust 0.2 and more on faces turned up, at most 0.6; found as the rest of the gap: 1.59 Delta E with the look alone),
@@ -58,7 +59,13 @@ log['mats'] = MATS
 BODY_INPUTS = '''// infantry-authored.js authoredInfantry: color = 1 + (tint - 1) * cloth, matId = cloth > .5 ? wool : plain,
 // modelUV.z = 1 + cloth; unit-models.js mergeParts adds the baked grime as the id's fraction (id + grime / 2). The model node reads saturate(VertexColor) * Scale.x (import-models.py: colors above 1 are
 // carried as a scale), so a tunic tint above 1 goes through Scale.
-float3 c = lerp(float3(1.0, 1.0, 1.0), Tunic, Cloth);
+// The authored top of the sleeve is 1.16 m above the heel in the rest mesh.
+// Interpolate these coordinates across the deformed triangles so that the
+// braid stays stitched to both sleeves throughout the animation.
+float tab = smoothstep(12.0, 14.0, abs(Rest.y)) * smoothstep(96.0, 98.0, Rest.z);
+float piping = smoothstep(98.0, 100.0, Rest.z) * (1.0 - smoothstep(100.0, 102.0, Rest.z));
+float3 badge = lerp(Owner * 6.2 + 0.12, float3(3.9, 3.5, 2.6), piping);
+float3 c = lerp(float3(1.0, 1.0, 1.0), lerp(Tunic, badge, tab), Cloth);
 float k = max(1.0, max(c.r, max(c.g, c.b)));
 Mat = float2((Cloth > 0.5 ? Wool : -1.0) + Grime * 0.5, 1.0 + Cloth);
 Scale = float2(k, 0.0);
@@ -130,17 +137,16 @@ def model_look(material, kit, rigid, far=False):
     if far:
         # FarFigures v2 carries the reference's linear base/tint in UV0/5/6 and its matId in UV1.y.
         # UV1.y is an unused second joint with zero weight; no extra UV channel or skinning input is needed.
-        code = """float3 c = float3(A.x, A.y, B.x) + float3(B.y, C.x, C.y) * Owner;
+        code = """float3 base = float3(A.x, A.y, B.x);
+float3 c = base * (floor(Tag.y) == Wool ? 1.65 : 1.0) + float3(B.y, C.x, C.y) * Owner;
 float k = max(1.0, max(c.r, max(c.g, c.b)));
 Mat = float2(Tag.y, 0.0);
 Scale = float2(k, 0.0);
 return c / k;"""
-        inputs = custom(material, -1900, -900, code, ['A','B','C','Owner','Tag'], description='Far figure as the model', outputs=[('Mat','f2'),('Scale','f2')])
+        inputs = custom(material, -1900, -900, code, ['A','B','C','Owner','Tag','Wool'], description='Far figure as the model', outputs=[('Mat','f2'),('Scale','f2')])
         for pin, channel in [('A',0),('B',5),('C',6),('Tag',1)]:
             uv = expr(material, unreal.MaterialExpressionTextureCoordinate, -2200, -900 + channel * 40, coordinate_index=channel)
             link(uv, '', inputs, pin)
-        owner = expr(material, unreal.MaterialExpressionPerInstanceCustomData3Vector, -2200, -560, data_index=14, const_default_value=unreal.LinearColor(1,1,1,1))
-        link(owner, '', inputs, 'Owner')
     elif kit:
         inputs = custom(material, -1900, -900, KIT_INPUTS, ['C', 'KitMat', 'Grime'], description='Crowd kit as the model', outputs=[('Mat', 'f2'), ('Scale', 'f2')])
         mask = expr(material, unreal.MaterialExpressionComponentMask, -2050, -900, r=True, g=True, b=True, a=False)
@@ -148,10 +154,17 @@ return c / k;"""
         kitmat = expr(material, unreal.MaterialExpressionScalarParameter, -2200, -800, parameter_name='KitMat', default_value=-1.0)
         link(kitmat, '', inputs, 'KitMat')
     else:
-        inputs = custom(material, -1900, -900, BODY_INPUTS, ['Cloth', 'Tunic', 'Wool', 'Grime'], description='Crowd body as the model', outputs=[('Mat', 'f2'), ('Scale', 'f2')])
+        inputs = custom(material, -1900, -900, BODY_INPUTS, ['Cloth', 'Tunic', 'Wool', 'Grime', 'Rest', 'Owner'], description='Crowd body as the model', outputs=[('Mat', 'f2'), ('Scale', 'f2')])
         tunic = expr(material, unreal.MaterialExpressionVectorParameter, -2200, -800, parameter_name='Tunic', default_value=unreal.LinearColor(1, 1, 1, 1))
+        rest = expr(material, unreal.MaterialExpressionLocalPosition, -2600, -730, included_offsets=unreal.PositionIncludedOffsets.EXCLUDE_OFFSETS)
+        interp = expr(material, unreal.MaterialExpressionVertexInterpolator, -2400, -730)
+        link(rest, '', interp, ''); link(interp, '', inputs, 'Rest')
+        link(vcol, 'R', inputs, 'Cloth'); link(tunic, '', inputs, 'Tunic')
+    if not kit:
+        owner = expr(material, unreal.MaterialExpressionPerInstanceCustomData3Vector, -2200, -560, data_index=14, const_default_value=unreal.LinearColor(1,1,1,1))
+        link(owner, '', inputs, 'Owner')
         wool = expr(material, unreal.MaterialExpressionConstant, -2200, -720, r=float(MATS.index('wool')))
-        link(vcol, 'R', inputs, 'Cloth'); link(tunic, '', inputs, 'Tunic'); link(wool, '', inputs, 'Wool')
+        link(wool, '', inputs, 'Wool')
     if not far:
         link(grime, '', inputs, 'Grime')
     uv0 = expr(material, unreal.MaterialExpressionTextureCoordinate, -2200, -640, coordinate_index=0)
@@ -248,7 +261,12 @@ if os.environ.get('MOTION_FAR_ONLY') != '1':
         if not old:
             log['errors'].append(f'no MI_InfantryCrowd_{tag} (import_infantry.py) for the {tag} tunic')
             continue
-        tunic = mel.get_material_instance_vector_parameter_value(old, 'Tunic')
+        # Bring the dark atlas wool up to the vehicles' palette in overhead light.
+        # Keep drab, warm grey, green and sand distinct underneath the seat colour.
+        dye = {'US': (1.93, 1.73, 1.37), 'DE': (1.94, 1.72, 1.43),
+               'SU': (0.84, 1.31, 1.54), 'UK': (2.18, 2.31, 2.49)}[tag]
+        source = mel.get_material_instance_vector_parameter_value(old, 'Tunic')
+        tunic = unreal.LinearColor(source.r * dye[0], source.g * dye[1], source.b * dye[2], 1)
         log['tunics'][tag] = [tunic.r, tunic.g, tunic.b]
         instance(body, f'MI_InfantryCrowdLook_{tag}', {}, {'Tunic': tunic})
     log['kit'] = {}
@@ -275,3 +293,5 @@ if LOG_PATH:
 print('make-crowd-look: %d assets, %d errors' % (len(log['assets']), len(log['errors'])))
 for e in log['errors']:
     print('make-crowd-look error: ' + e)
+if log['errors']:
+    raise RuntimeError('Crowd material generation failed')

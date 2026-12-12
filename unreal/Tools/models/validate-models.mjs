@@ -58,7 +58,9 @@ function structural(buf, entry) {
   return errors;
 }
 
-const files = manifest.assets.flatMap((a) => (a.files ?? []).map((f) => ({ asset: a.id, ...f })));
+// The hand-authored distance level has its own buffer, counts and checksum.
+const files = manifest.assets.flatMap((a) => (a.files ?? []).flatMap((f) =>
+  (f.lod1 ? [f, f.lod1] : [f]).map((level) => ({ asset: a.id, ...level }))));
 files.push(...manifest.copied.filter((c) => c.file.endsWith('.glb')).map((c) => ({ asset: c.file, file: c.file, sha256: c.sha256, copied: true })));
 const report = { out, validator: validator ? { name: 'gltf-validator', version: validator.version() } : 'skipped (no --validator)', files: [] };
 let bad = 0;
